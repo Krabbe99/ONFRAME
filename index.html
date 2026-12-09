@@ -3,90 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ONFRAME.Krabbe | Ảnh mẫu, bảng giá, lịch chụp</title>
-<meta name="description" content="Bảng giá, lịch rảnh bận và đặt lịch chụp ảnh qua Instagram.">
+<title>ONFRAME.Krabbe | Chụp kỷ yếu, tốt nghiệp, gia đình</title>
+<meta name="description" content="Ảnh mẫu, bảng giá chi tiết, lịch rảnh bận và đặt lịch chụp qua Instagram.">
+<meta property="og:type" content="website"><meta property="og:title" content="ONFRAME.Krabbe | Ảnh mẫu, bảng giá, đặt lịch chụp">
+<meta property="og:description" content="Xem ảnh mẫu, bảng giá và lịch rảnh bận, đặt lịch qua Instagram.">
+<meta property="og:image" content="https://krabbe99.github.io/ONFRAME/anh/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📷%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff3ee;--sf:#fffaf7;--ink:#3d2a2c;--mu:#8a6a6a;--ln:#f3d3c7;--br:#c4536b;--bi:#fff;--hl:#ffab85;--bz:#f7c4b8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#261a1c;--sf:#322124;--ink:#fde9e3;--mu:#d3aca6;--ln:#4d3438;--br:#f4a3a8;--bi:#3a1418;--bz:#70403f;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
-.w{max-width:880px;margin:0 auto;padding:0 18px}section{padding:34px 0}h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}h2{font-size:24px;margin:0 0 16px}
-.mu{color:var(--mu)}.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:16px}
-.btn{font:inherit;font-weight:600;padding:10px 18px;border-radius:8px;border:2px solid var(--br);background:var(--br);color:var(--bi);cursor:pointer;display:inline-block}.btn.o{background:none;color:var(--ink);border-color:var(--ln)}.btn.s{padding:5px 11px;font-size:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;padding-bottom:76px}
+.w{max-width:960px;margin:0 auto;padding:0 18px}section{padding:44px 0}h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}.ey{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--br);margin:0 0 6px}.sub{color:var(--mu);margin:0 0 22px}
+.mu{color:var(--mu)}.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.btn{font:inherit;font-weight:600;padding:10px 20px;border-radius:99px;border:2px solid var(--br);background:var(--br);color:var(--bi);cursor:pointer;display:inline-block;text-decoration:none}.btn.o{background:none;color:var(--ink);border-color:var(--ln)}.btn.s{padding:5px 12px;font-size:14px}
 :focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 input,select,textarea{font:inherit;width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink)}label{display:block;font-size:14px;margin:10px 0 4px;color:var(--mu)}
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.pr b{font-size:22px;display:block;color:var(--br)}
-.cal{max-width:420px}.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.g span{font-size:12px;color:var(--mu)}.d{aspect-ratio:1;border-radius:8px;border:1px solid var(--ln);background:var(--sf);font:inherit;color:var(--ink);cursor:pointer;padding:0}
-.d.busy{background:var(--bz);border-color:var(--bz);text-decoration:line-through;cursor:default}.d.past{opacity:.35;cursor:default}.d.pick{background:var(--br);color:var(--bi);border-color:var(--br)}.d.e{border:0;background:none;cursor:default}
-.leg{font-size:13px;color:var(--mu);margin-top:10px}.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.st{color:var(--hl);letter-spacing:2px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}@media(max-width:720px){.two{grid-template-columns:1fr}}
-.m{font-size:14px;margin-top:10px}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}
-.av{width:44px;height:44px;border-radius:50%;background:var(--hl);color:#3d2a2c;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;flex:0 0 44px}.av img{width:100%;height:100%;object-fit:cover}.rh{display:flex;gap:10px;align-items:center}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px;cursor:zoom-out}.lb img{max-width:100%;max-height:100%;border-radius:8px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}header .w{display:flex;align-items:center;gap:16px;height:56px}
+.lg{font-weight:800;text-decoration:none;color:var(--ink);margin-right:auto}nav{display:flex;gap:16px;font-size:14px}nav a{color:var(--mu);text-decoration:none}nav a:hover{color:var(--ink)}@media(max-width:760px){nav{display:none}}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(160deg,var(--hl),var(--bz) 60%,var(--bg))}.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero.cv:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,12,16,.78),rgba(30,12,16,.05) 65%)}.hero .w{position:relative;z-index:1;padding-bottom:44px;padding-top:80px;width:100%}
+.hero h1{font-size:clamp(38px,9vw,76px);line-height:1;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}.hero p{font-size:18px;max-width:520px;margin:0 0 22px}.hero.cv h1,.hero.cv p{color:#fff}.row{display:flex;gap:10px;flex-wrap:wrap}.hero.cv .btn.o{color:#fff;border-color:rgba(255,255,255,.6)}
+.ab{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}@media(max-width:720px){.ab,.two{grid-template-columns:1fr!important}}
+.pic{aspect-ratio:4/5;border-radius:20px;object-fit:cover;width:100%;background:var(--bz);display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:var(--br)}
+.tg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}.tg span{background:var(--bz);color:var(--ink);padding:3px 12px;border-radius:99px;font-size:14px}.ab h3{margin:16px 0 0;font-size:15px;color:var(--mu);font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.chips button{font:inherit;font-size:15px;padding:7px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer}.chips button[aria-pressed=true]{background:var(--br);color:var(--bi);border-color:var(--br)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.gl h3{margin:10px 0 0;font-size:17px}.gl small{color:var(--mu)}
+.ss{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:14px;cursor:zoom-in;background:var(--bz)}.ss img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 4s}.ss img.on{opacity:1;transform:scale(1)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.pc{display:flex;flex-direction:column}.pc h3{margin:0}.pc .pr{font-size:28px;font-weight:800;color:var(--br);margin:4px 0}.pc .mt{font-size:14px;color:var(--mu)}.pc ul{padding-left:18px;margin:12px 0;flex:1}.pc li{margin:3px 0}.pc .nt{font-size:13px;color:var(--mu);margin:0 0 12px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;counter-reset:s}.st div{counter-increment:s}.st div:before{content:counter(s);display:flex;width:34px;height:34px;border-radius:50%;background:var(--br);color:var(--bi);font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}.st b{display:block}.st span{color:var(--mu);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.cal{max-width:430px}.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.g span{font-size:12px;color:var(--mu)}.d{aspect-ratio:1;border-radius:8px;border:1px solid var(--ln);background:var(--sf);font:inherit;color:var(--ink);cursor:pointer;padding:0}.d.busy{background:var(--bz);border-color:var(--bz);text-decoration:line-through;cursor:default}.d.past{opacity:.35;cursor:default}.d.pick{background:var(--br);color:var(--bi);border-color:var(--br)}.d.e{border:0;background:none;cursor:default}
+.leg{font-size:13px;color:var(--mu);margin:10px 0 0}.m{font-size:14px;margin-top:10px}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.rh{display:flex;gap:10px;align-items:center}.av{width:44px;height:44px;border-radius:50%;background:var(--hl);color:#3d2a2c;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;flex:0 0 44px}.av img{width:100%;height:100%;object-fit:cover}.sr{color:var(--hl);letter-spacing:2px}
+details{border-bottom:1px solid var(--ln);padding:14px 0}summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--br);font-size:22px;line-height:1}details[open] summary:after{content:"–"}details p{color:var(--mu);margin:8px 0 0}
+footer{padding:36px 0;text-align:center}.fx{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none}.fx a{pointer-events:auto;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 32px}
+.lb{position:fixed;inset:0;background:rgba(10,4,6,.92);z-index:20;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:16px}.lb img{max-width:100%;max-height:78vh;border-radius:8px}.lb p{color:#fff;margin:10px 0 0;font-size:14px}.lb button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:26px;cursor:pointer}.lbc{top:14px;right:14px}.lbp{left:12px;top:50%}.lbn{right:12px;top:50%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="w" id="app"><p class="mu" style="padding:40px 0">Đang tải...</p></div>
+<header><div class="w"><a class="lg" href="#top" id="lg"></a><nav><a href="#gioi-thieu">Giới thiệu</a><a href="#anh">Ảnh mẫu</a><a href="#gia">Bảng giá</a><a href="#dat-lich">Lịch</a><a href="#hoi-dap">Hỏi đáp</a></nav><a class="btn s" href="#dat-lich">Đặt lịch</a></div></header>
+<main id="top"><div id="hero"></div><div class="w"><section id="gioi-thieu"></section><section id="anh"></section><section id="gia"></section><section id="quy-trinh"></section><section id="dat-lich"></section><section id="danh-gia"></section><section id="hoi-dap"></section><footer id="ft"></footer></div></main>
+<div class="fx"><a class="btn" href="#dat-lich">Đặt lịch ngay</a></div>
 <script>
-/* ===== CÀI ĐẶT: dán ID Google Sheets vào đây (xem hướng dẫn) ===== */
-var SHEET_ID="1J967sSl3uBKfpO1cBD5TT9c8-4voseHX";
-var FOLDER="anh/"; /* thư mục chứa ảnh mẫu và ảnh đại diện */
-/* ================================================================= */
-var D={name:"ONFRAME.Krabbe",tag:"",ig:"onframe.krabbe",prices:[{n:"Gói ví dụ",p:"1.500.000",d:"Sửa trong Google Sheets"}],busy:{},gal:[],reviews:[]},err="";
-var app=document.getElementById("app"),now=new Date(),mo=new Date(now.getFullYear(),now.getMonth(),1),pick="";
+/* ===== CÀI ĐẶT ===== */
+var SHEET_ID="1J967sSl3uBKfpO1cBD5TT9c8-4voseHX",FOLDER="anh/";
+/* =================== */
+var D={name:"ONFRAME.Krabbe",tag:"Chụp kỷ yếu, tốt nghiệp, gia đình",ig:"onframe.krabbe",phone:"",area:"",cover:"",
+about:{pic:"",hi:"Chào bạn, mình là Krabbe",bio:"Đây là phần giới thiệu ví dụ. Hãy kể ngắn gọn bạn là ai, bắt đầu chụp từ khi nào, và vì sao khách nên chọn bạn.",style:["Tự nhiên","Ấm áp","Ít dàn dựng"],trait:["Vui vẻ","Hay trò chuyện để khách thoải mái"],gear:""},
+prices:[{g:"Kỷ yếu",n:"Gói ví dụ",p:"1.500.000",t:"2 giờ",c:"30 ảnh chỉnh sửa",i:["Sửa nội dung trong Google Sheets","Mỗi dòng một ý"],note:"Ghi chú ví dụ"}],
+gal:[],busy:{},reviews:[],
+steps:[["Chọn ngày và gói","Xem lịch rảnh và bảng giá, chọn gói phù hợp."],["Nhắn qua Instagram","Bấm Đặt lịch, trang soạn sẵn tin nhắn để bạn gửi."],["Chốt lịch","Mình xác nhận ngày giờ, địa điểm và cách đặt cọc."],["Chụp và nhận ảnh","Buổi chụp diễn ra, ảnh được chỉnh và gửi lại cho bạn."]],
+faq:[["Ví dụ: Đặt cọc bao nhiêu?","Hãy thay bằng chính sách thật của bạn trong tab HoiDap."],["Ví dụ: Bao lâu thì nhận ảnh?","Hãy thay bằng thời gian trả ảnh thật."]]},err="";
+var now=new Date(),mo=new Date(now.getFullYear(),now.getMonth(),1),pick="",gsel="",psel="",TM=[],RM=matchMedia("(prefers-reduced-motion:reduce)").matches,PK;
 function h(t,a,k){var e=document.createElement(t);for(var x in a||{}){if(x==="c")e.className=a[x];else if(x==="t")e.textContent=a[x];else if(x.slice(0,2)==="on")e[x]=a[x];else e.setAttribute(x,a[x])}(k||[]).forEach(function(c){e.appendChild(c)});return e}
-function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function vn(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
-function img(f){return FOLDER+encodeURIComponent(f.trim())}
+function $(i){return document.getElementById(i)}function put(i,k){var e=$(i);e.innerHTML="";k.forEach(function(c){e.appendChild(c)})}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}function vn(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function img(f){return FOLDER+encodeURIComponent(f.trim())}function sp(s){return(s||"").split(";").map(function(x){return x.trim()}).filter(Boolean)}function uq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
+function money(p){p=(p||"").trim();return/^[\d.,\s]+$/.test(p)?p+" ₫":p}
 function pd(s){s=(s||"").trim();var m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return new Date(+m[3],m[2]-1,+m[1]);m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);return m?new Date(+m[1],m[2]-1,+m[3]):null}
 function csv(t){var r=[],row=[],c="",q=false,i,ch;for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(c);c=""}else if(ch=='\n'){row.push(c);r.push(row);row=[];c=""}else if(ch!='\r')c+=ch}if(c!==""||row.length){row.push(c);r.push(row)}return r}
-function tab(n){return fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=1&sheet="+n).then(function(x){if(!x.ok)throw new Error(n);return x.text()}).then(function(t){return csv(t).slice(1).filter(function(r){return r.join("").trim()})})}
-function load(){
-if(SHEET_ID==="DAN_ID_BANG_TINH_VAO_DAY"){render();return}
-Promise.all(["Chung","Gia","LichBan","DanhGia","AnhMau"].map(tab)).then(function(a){
-var c=a[0];if(c[0]&&c[0][1])D.name=c[0][1].trim();if(c[1])D.tag=(c[1][1]||"").trim();if(c[2]&&c[2][1])D.ig=c[2][1].trim();
-D.prices=a[1].map(function(r){return{n:r[0],p:r[1],d:r[2]||""}});
-a[2].forEach(function(r){var f=pd(r[0]),t=pd(r[1])||f;if(!f)return;for(var d=new Date(f),k=0;d<=t&&k<400;d.setDate(d.getDate()+1),k++)D.busy[iso(d)]=1});
-D.reviews=a[3].map(function(r){return{w:r[0],s:Math.min(5,Math.max(1,parseInt(r[1])||5)),t:r[2]||"",a:(r[3]||"").trim()}});
-D.gal=a[4].map(function(r){return r[0].trim()});render()
-}).catch(function(e){err="Không tải được dữ liệu từ Google Sheets (tab "+e.message+"). Kiểm tra lại ID và chế độ chia sẻ.";render()})}
-function render(){app.innerHTML="";
-app.appendChild(h("section",{},[h("h1",{t:D.name}),h("p",{c:"mu",t:D.tag})]));
-if(err)app.appendChild(h("p",{c:"card",t:err}));
-var ps=h("section",{},[h("h2",{t:"Bảng giá"})]),pg=h("div",{c:"prices"});
-D.prices.forEach(function(p){pg.appendChild(h("div",{c:"card pr"},[h("span",{t:p.n}),h("b",{t:p.p+" ₫"}),h("span",{c:"mu",t:p.d})]))});ps.appendChild(pg);app.appendChild(ps);
-if(D.gal.length){var gs=h("section",{},[h("h2",{t:"Ảnh mẫu"})]),gg=h("div",{c:"gal"});
-D.gal.forEach(function(f,i){gg.appendChild(h("img",{src:img(f),alt:"Ảnh mẫu "+(i+1),loading:"lazy",onclick:function(){var o=h("div",{c:"lb",onclick:function(){o.remove()}},[h("img",{src:img(f),alt:""})]);document.body.appendChild(o)}}))});gs.appendChild(gg);app.appendChild(gs)}
-app.appendChild(h("section",{},[h("h2",{t:"Lịch rảnh bận và đặt lịch"}),h("div",{c:"two"},[calBox(),bookBox()])]));
-app.appendChild(revSec());
-app.appendChild(h("section",{},[h("p",{c:"mu",t:"© "+now.getFullYear()+" "+D.name})]))}
+function tab(n){return fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=1&sheet="+n).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(t){return csv(t).slice(1).filter(function(r){return r.join("").trim()})}).catch(function(){return null})}
+function load(){if(SHEET_ID==="DAN_ID_BANG_TINH_VAO_DAY"){draw();return}
+Promise.all(["Chung","GioiThieu","Gia","LichBan","DanhGia","AnhMau","QuyTrinh","HoiDap"].map(tab)).then(function(a){
+if(a.every(function(x){return x===null})){err="Không tải được dữ liệu từ Google Sheets. Kiểm tra lại ID và chế độ chia sẻ."}
+var c=a[0];if(c){var v=function(i){return c[i]&&c[i][1]?c[i][1].trim():""};D.name=v(0)||D.name;D.tag=v(1);D.ig=v(2)||D.ig;D.phone=v(3);D.area=v(4);D.cover=v(5)}
+if(a[1]){var b=a[1],u=function(i){return b[i]&&b[i][1]?b[i][1].trim():""};D.about={pic:u(0),hi:u(1),bio:u(2),style:sp(u(3)),trait:sp(u(4)),gear:u(5)}}
+if(a[2])D.prices=a[2].map(function(r){return{g:(r[0]||"").trim(),n:r[1]||"",p:r[2]||"",t:r[3]||"",c:r[4]||"",i:sp(r[5]),note:r[6]||""}});
+if(a[3]){D.busy={};a[3].forEach(function(r){var f=pd(r[0]),t=pd(r[1])||f;if(!f)return;for(var d=new Date(f),k=0;d<=t&&k<400;d.setDate(d.getDate()+1),k++)D.busy[iso(d)]=1})}
+if(a[4])D.reviews=a[4].map(function(r){return{w:r[0],s:Math.min(5,Math.max(1,parseInt(r[1])||5)),t:r[2]||"",a:(r[3]||"").trim()}});
+if(a[5])D.gal=a[5].map(function(r){return{g:(r[0]||"").trim(),m:(r[1]||"").trim(),f:(r[2]||"").trim(),c:r[3]||""}}).filter(function(x){return x.f});
+if(a[6])D.steps=a[6].map(function(r){return[r[0],r[1]||""]});if(a[7])D.faq=a[7].map(function(r){return[r[0],r[1]||""]});draw()})}
 function dm(txt,m){if(!D.ig){m.textContent="Chủ trang chưa cài tên Instagram.";return}
 try{navigator.clipboard.writeText(txt).then(function(){m.textContent="Đã sao chép tin nhắn. Dán vào Instagram để gửi."},function(){m.textContent=txt})}catch(e){m.textContent=txt}
 window.open("https://ig.me/m/"+encodeURIComponent(D.ig.replace(/^@/,"").trim()),"_blank","noopener")}
-function calBox(){var c=h("div",{c:"card cal"}),y=mo.getFullYear(),m=mo.getMonth();
-c.appendChild(h("div",{c:"ch"},[h("button",{c:"btn o s",type:"button","aria-label":"Tháng trước",t:"‹",onclick:function(){mo=new Date(y,m-1,1);render()}}),h("b",{t:"Tháng "+(m+1)+"/"+y}),h("button",{c:"btn o s",type:"button","aria-label":"Tháng sau",t:"›",onclick:function(){mo=new Date(y,m+1,1);render()}})]));
-var g=h("div",{c:"g"});["T2","T3","T4","T5","T6","T7","CN"].forEach(function(n){g.appendChild(h("span",{t:n}))});
-var off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),today=iso(now);
+function lbx(list,k){var o=h("div",{c:"lb",onclick:function(e){if(e.target===o)x()}}),im=h("img"),cp=h("p"),tx=0;
+function s(n){k=(n+list.length)%list.length;im.src=img(list[k].f);im.alt=list[k].c||"";cp.textContent=(list[k].c?list[k].c+" · ":"")+(k+1)+"/"+list.length}
+function x(){o.remove();document.removeEventListener("keydown",kd)}function kd(e){if(e.key==="Escape")x();if(e.key==="ArrowRight")s(k+1);if(e.key==="ArrowLeft")s(k-1)}
+document.addEventListener("keydown",kd);o.ontouchstart=function(e){tx=e.touches[0].clientX};o.ontouchend=function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)s(k+(d<0?1:-1))};
+[h("button",{c:"lbc",t:"×","aria-label":"Đóng",onclick:x}),h("button",{c:"lbp",t:"‹","aria-label":"Ảnh trước",onclick:function(){s(k-1)}}),im,h("button",{c:"lbn",t:"›","aria-label":"Ảnh sau",onclick:function(){s(k+1)}}),cp].forEach(function(e){o.appendChild(e)});s(k);document.body.appendChild(o)}
+function show(list){var w=h("div",{c:"ss",tabindex:"0",role:"button","aria-label":"Xem ảnh lớn",onclick:function(){lbx(list,cur)}}),cur=0,ims=list.map(function(x,i){var e=h("img",{src:img(x.f),alt:x.c||"",loading:"lazy",c:i?"":"on"});w.appendChild(e);return e});
+function go(n){ims[cur].className="";cur=(n+ims.length)%ims.length;ims[cur].className="on"}
+if(ims.length>1&&!RM)TM.push(setInterval(function(){if(!w.matches(":hover"))go(cur+1)},3000+Math.random()*1000));return w}
+function chips(list,sel,fn){return h("div",{c:"chips"},list.map(function(g){return h("button",{type:"button",t:g,"aria-pressed":String(g===sel),onclick:function(){fn(g)}})}))}
+function hero(){var cv=D.cover,e=h("div",{c:"hero"+(cv?" cv":"")});if(cv)e.appendChild(h("img",{src:img(cv),alt:"",onerror:function(){this.remove();e.className="hero"}}));
+e.appendChild(h("div",{c:"w"},[h("h1",{t:D.name}),h("p",{t:D.tag}),h("div",{c:"row"},[h("a",{c:"btn",href:"#dat-lich",t:"Đặt lịch"}),h("a",{c:"btn o",href:"#anh",t:"Xem ảnh mẫu"})])]));put("hero",[e])}
+function about(){var A=D.about,p=A.pic?h("img",{c:"pic",src:img(A.pic),alt:D.name,onerror:function(){this.replaceWith(h("div",{c:"pic",t:D.name.charAt(0)}))}}):h("div",{c:"pic",t:D.name.charAt(0)}),k=[h("p",{c:"ey",t:"Giới thiệu"}),h("h2",{t:A.hi}),h("p",{t:A.bio})];
+if(A.style.length){k.push(h("h3",{t:"Phong cách chụp"}));k.push(h("div",{c:"tg"},A.style.map(function(x){return h("span",{t:x})})))}
+if(A.trait.length){k.push(h("h3",{t:"Mình là người như thế nào"}));k.push(h("div",{c:"tg"},A.trait.map(function(x){return h("span",{t:x})})))}
+if(A.gear)k.push(h("p",{c:"mu",t:"Thiết bị: "+A.gear}));if(D.area)k.push(h("p",{c:"mu",t:"Khu vực chụp: "+D.area}));put("gioi-thieu",[h("div",{c:"ab"},[p,h("div",{},k)])])}
+function gallery(){var s=$("anh");if(!D.gal.length){s.style.display="none";return}var gs=uq(D.gal.map(function(x){return x.g}));if(gs.indexOf(gsel)<0)gsel=gs[0];
+var ms=uq(D.gal.filter(function(x){return x.g===gsel}).map(function(x){return x.m})),gl=h("div",{c:"gl"});
+ms.forEach(function(m){var L=D.gal.filter(function(x){return x.g===gsel&&x.m===m});gl.appendChild(h("div",{},[show(L),h("h3",{t:m||gsel}),h("small",{t:L.length+" ảnh · bấm để xem lớn"})]))});
+TM.forEach(clearInterval);TM=[];put("anh",[h("p",{c:"ey",t:"Ảnh mẫu"}),h("h2",{t:"Xem các mẫu đã chụp"}),h("p",{c:"sub",t:"Chọn mục để xem từng mẫu. Ảnh tự chuyển, bấm vào để xem lớn."}),chips(gs,gsel,function(g){gsel=g;gallery()}),gl])}
+function prices(){var gs=uq(D.prices.map(function(x){return x.g}));if(gs.indexOf(psel)<0)psel=gs[0];var pg=h("div",{c:"pg"});
+D.prices.forEach(function(p,i){if(p.g!==psel)return;var c=h("div",{c:"card pc"},[h("h3",{t:p.n}),h("div",{c:"pr",t:money(p.p)}),h("div",{c:"mt",t:[p.t,p.c].filter(Boolean).join(" · ")})]);
+if(p.i.length)c.appendChild(h("ul",{},p.i.map(function(x){return h("li",{t:x})})));else c.appendChild(h("div",{style:"flex:1"}));if(p.note)c.appendChild(h("p",{c:"nt",t:p.note}));
+c.appendChild(h("button",{c:"btn",type:"button",t:"Chọn gói này",onclick:function(){PK.value=String(i);$("dat-lich").scrollIntoView()}}));pg.appendChild(c)});
+put("gia",[h("p",{c:"ey",t:"Bảng giá"}),h("h2",{t:"Chọn gói phù hợp"}),h("p",{c:"sub",t:"Giá và nội dung từng gói. Bấm Chọn gói này để điền sẵn vào form đặt lịch."}),chips(gs,psel,function(g){psel=g;prices()}),pg])}
+function steps(){put("quy-trinh",[h("p",{c:"ey",t:"Cách đặt lịch"}),h("h2",{t:"Chỉ vài bước là xong"}),h("div",{c:"st",style:"margin-top:20px"},D.steps.map(function(x){return h("div",{},[h("b",{t:x[0]}),h("span",{t:x[1]})])}))])}
+function cal(){var c=h("div",{c:"card cal"}),y=mo.getFullYear(),m=mo.getMonth();
+c.appendChild(h("div",{c:"ch"},[h("button",{c:"btn o s",type:"button","aria-label":"Tháng trước",t:"‹",onclick:function(){mo=new Date(y,m-1,1);cal()}}),h("b",{t:"Tháng "+(m+1)+"/"+y}),h("button",{c:"btn o s",type:"button","aria-label":"Tháng sau",t:"›",onclick:function(){mo=new Date(y,m+1,1);cal()}})]));
+var g=h("div",{c:"g"});["T2","T3","T4","T5","T6","T7","CN"].forEach(function(n){g.appendChild(h("span",{t:n}))});var off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),td=iso(now);
 for(var i=0;i<off;i++)g.appendChild(h("div",{c:"d e"}));
-for(var d=1;d<=n;d++)(function(d){var k=iso(new Date(y,m,d)),busy=!!D.busy[k],past=k<today;
-g.appendChild(h("button",{c:"d"+(busy?" busy":"")+(past?" past":"")+(pick===k?" pick":""),type:"button",t:String(d),"aria-label":vn(k)+(busy?" bận":past?" đã qua":" rảnh"),onclick:function(){if(!busy&&!past){pick=k;render()}}}))})(d);
-c.appendChild(g);c.appendChild(h("p",{c:"leg",t:"Ngày gạch ngang là đã có lịch. Bấm một ngày rảnh để chọn."}));return c}
-function bookBox(){var b=h("div",{c:"card"}),m=h("p",{c:"m mu"});
-var sel=h("select",{},D.prices.map(function(p){return h("option",{t:p.n})})),nm=h("input"),ph=h("input",{type:"tel"}),dt=h("input",{readonly:"",value:pick?vn(pick):"",placeholder:"Chọn ngày trên lịch"}),nt=h("textarea",{rows:"2"});
-[h("b",{t:"Đặt lịch"}),h("label",{t:"Tên của bạn"}),nm,h("label",{t:"Số điện thoại"}),ph,h("label",{t:"Ngày chụp"}),dt,h("label",{t:"Gói chụp"}),sel,h("label",{t:"Ghi chú (địa điểm, giờ mong muốn)"}),nt,
-h("button",{c:"btn",type:"button",style:"margin-top:14px",t:"Đặt lịch qua Instagram",onclick:function(){if(!nm.value.trim()||!ph.value.trim()||!pick){m.textContent="Vui lòng điền tên, số điện thoại và chọn ngày rảnh trên lịch.";return}
-dm("Chào bạn, mình muốn đặt lịch chụp.\nTên: "+nm.value.trim()+"\nSĐT: "+ph.value.trim()+"\nNgày: "+vn(pick)+"\nGói: "+sel.value+(nt.value.trim()?"\nGhi chú: "+nt.value.trim():""),m)}}),m].forEach(function(e){b.appendChild(e)});return b}
-function revSec(){var s=h("section",{},[h("h2",{t:"Khách nói gì"})]);
-if(D.reviews.length){var g=h("div",{c:"rv"});D.reviews.forEach(function(r){var a=h("div",{c:"av"});if(r.a)a.appendChild(h("img",{src:img(r.a),alt:""}));else a.textContent=(r.w||"?").trim().charAt(0).toUpperCase();
-g.appendChild(h("div",{c:"card"},[h("div",{c:"rh"},[a,h("div",{},[h("b",{t:r.w}),h("div",{c:"st",t:"★".repeat(r.s)})])]),h("p",{t:r.t})]))});s.appendChild(g)}
-var b=h("div",{c:"card",style:"margin-top:14px"}),m=h("p",{c:"m mu"}),n=h("input"),sc=h("select",{},[5,4,3,2,1].map(function(k){return h("option",{value:String(k),t:k+" sao"})})),t=h("textarea",{rows:"3"});
-[h("b",{t:"Bạn đã chụp cùng mình? Để lại đánh giá"}),h("label",{t:"Tên của bạn"}),n,h("label",{t:"Số sao"}),sc,h("label",{t:"Cảm nhận của bạn"}),t,
+for(var d=1;d<=n;d++)(function(d){var k=iso(new Date(y,m,d)),b=!!D.busy[k],p=k<td;g.appendChild(h("button",{c:"d"+(b?" busy":"")+(p?" past":"")+(pick===k?" pick":""),type:"button",t:String(d),"aria-label":vn(k)+(b?" bận":p?" đã qua":" rảnh"),onclick:function(){if(!b&&!p){pick=k;$("bd").value=vn(k);cal()}}}))})(d);
+c.appendChild(g);c.appendChild(h("p",{c:"leg",t:"Ngày gạch ngang là đã có lịch. Bấm một ngày rảnh để chọn."}));var o=$("calbox");o.innerHTML="";o.appendChild(c)}
+function booking(){var m=h("p",{c:"m mu"}),nm=h("input"),ph=h("input",{type:"tel"}),dt=h("input",{id:"bd",readonly:"",placeholder:"Chọn ngày trên lịch"}),nt=h("textarea",{rows:"2"});
+PK=h("select",{},D.prices.map(function(p,i){return h("option",{value:String(i),t:p.g+" · "+p.n})}));
+var f=h("div",{c:"card"},[h("b",{t:"Thông tin đặt lịch"}),h("label",{t:"Tên của bạn"}),nm,h("label",{t:"Số điện thoại"}),ph,h("label",{t:"Ngày chụp"}),dt,h("label",{t:"Gói chụp"}),PK,h("label",{t:"Ghi chú (địa điểm, giờ mong muốn)"}),nt,
+h("button",{c:"btn",type:"button",style:"margin-top:14px",t:"Đặt lịch qua Instagram",onclick:function(){if(!nm.value.trim()||!ph.value.trim()||!pick){m.textContent="Vui lòng điền tên, số điện thoại và chọn ngày rảnh trên lịch.";return}var p=D.prices[+PK.value]||{g:"",n:""};
+dm("Chào bạn, mình muốn đặt lịch chụp.\nTên: "+nm.value.trim()+"\nSĐT: "+ph.value.trim()+"\nNgày: "+vn(pick)+"\nGói: "+p.g+" - "+p.n+(nt.value.trim()?"\nGhi chú: "+nt.value.trim():""),m)}}),m]);
+put("dat-lich",[h("p",{c:"ey",t:"Đặt lịch"}),h("h2",{t:"Chọn ngày rảnh và gửi thông tin"}),h("p",{c:"sub",t:"Bấm nút, tin nhắn được soạn sẵn và mở Instagram để bạn gửi."}),h("div",{c:"two"},[h("div",{id:"calbox"}),f])]);cal()}
+function reviews(){var k=[h("p",{c:"ey",t:"Đánh giá"}),h("h2",{t:"Khách nói gì"})];
+if(D.reviews.length)k.push(h("div",{c:"rv",style:"margin-top:18px"},D.reviews.map(function(r){var a=h("div",{c:"av"});if(r.a)a.appendChild(h("img",{src:img(r.a),alt:""}));else a.textContent=(r.w||"?").trim().charAt(0).toUpperCase();
+return h("div",{c:"card"},[h("div",{c:"rh"},[a,h("div",{},[h("b",{t:r.w}),h("div",{c:"sr",t:"★".repeat(r.s)})])]),h("p",{t:r.t})])})));
+var m=h("p",{c:"m mu"}),n=h("input"),sc=h("select",{},[5,4,3,2,1].map(function(q){return h("option",{value:String(q),t:q+" sao"})})),t=h("textarea",{rows:"3"});
+k.push(h("div",{c:"card",style:"margin-top:16px;max-width:520px"},[h("b",{t:"Bạn đã chụp cùng mình? Để lại đánh giá"}),h("label",{t:"Tên của bạn"}),n,h("label",{t:"Số sao"}),sc,h("label",{t:"Cảm nhận của bạn"}),t,
 h("button",{c:"btn",type:"button",style:"margin-top:12px",t:"Gửi đánh giá qua Instagram",onclick:function(){if(!n.value.trim()||!t.value.trim()){m.textContent="Vui lòng điền tên và cảm nhận.";return}
-dm("Đánh giá cho "+D.name+"\nTên: "+n.value.trim()+"\nSố sao: "+sc.value+"/5\n"+t.value.trim()+"\n(Mình có thể gửi kèm ảnh đại diện ở tin nhắn tiếp theo)",m)}}),m].forEach(function(e){b.appendChild(e)});
-s.appendChild(b);return s}
+dm("Đánh giá cho "+D.name+"\nTên: "+n.value.trim()+"\nSố sao: "+sc.value+"/5\n"+t.value.trim()+"\n(Mình có thể gửi kèm ảnh đại diện ở tin nhắn tiếp theo)",m)}}),m]));put("danh-gia",k)}
+function faq(){put("hoi-dap",[h("p",{c:"ey",t:"Hỏi đáp"}),h("h2",{t:"Câu hỏi thường gặp"}),h("div",{style:"margin-top:14px"},D.faq.map(function(x){return h("details",{},[h("summary",{t:x[0]}),h("p",{t:x[1]})])}))])}
+function foot(){var ig=D.ig.replace(/^@/,"").trim(),r=[h("a",{c:"btn",href:"https://ig.me/m/"+encodeURIComponent(ig),target:"_blank",rel:"noopener",t:"Nhắn Instagram"}),h("a",{c:"btn o",href:"https://instagram.com/"+encodeURIComponent(ig),target:"_blank",rel:"noopener",t:"Xem trang Instagram"})],ph=D.phone.replace(/\D/g,"");
+if(ph){r.push(h("a",{c:"btn o",href:"https://zalo.me/"+ph,target:"_blank",rel:"noopener",t:"Zalo"}));r.push(h("a",{c:"btn o",href:"tel:"+ph,t:"Gọi "+D.phone}))}
+put("ft",[h("h2",{t:"Liên hệ"}),h("div",{c:"row",style:"justify-content:center;margin:14px 0 24px"},r),h("p",{c:"mu",t:"© "+now.getFullYear()+" "+D.name})])}
+function draw(){$("lg").textContent=D.name;document.title=D.name+" | "+(D.tag||"Bảng giá, lịch chụp");hero();about();if(err)$("gioi-thieu").prepend(h("p",{c:"card",t:err}));gallery();prices();steps();booking();reviews();faq();foot()}
 load();
 </script>
 </body>
