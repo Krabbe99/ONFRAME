@@ -13,7 +13,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff3ee;--sf:#fffaf7;--ink:#3d2a2c;--mu:#8a6a6a;--ln:#f3d3c7;--br:#c4536b;--bi:#fff;--hl:#ffab85;--bz:#f7c4b8;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#261a1c;--sf:#322124;--ink:#fde9e3;--mu:#d3aca6;--ln:#4d3438;--br:#f4a3a8;--bi:#3a1418;--bz:#70403f;color-scheme:dark}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;padding-bottom:76px}
 .w{max-width:960px;margin:0 auto;padding:0 18px}section{padding:44px 0}h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}.ey{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--br);margin:0 0 6px}.sub{color:var(--mu);margin:0 0 22px}
 .mu{color:var(--mu)}.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px}
@@ -49,7 +48,7 @@ footer{padding:36px 0;text-align:center}.fx{position:fixed;left:0;right:0;bottom
 <div class="fx"><a class="btn" href="#dat-lich">Đặt lịch ngay</a></div>
 <script>
 /* ===== CÀI ĐẶT ===== */
-var SHEET_ID="1J967sSl3uBKfpO1cBD5TT9c8-4voseHX",FOLDER="anh/";
+var SHEET_ID="1w2noB-ulD725o4vbCvbI5bbJJdOPcZb2hSXF0umvwnE",FOLDER="anh/";
 /* =================== */
 var D={name:"ONFRAME.Krabbe",tag:"Chụp kỷ yếu, tốt nghiệp, gia đình",ig:"onframe.krabbe",phone:"",area:"",cover:"",
 about:{pic:"",hi:"Chào bạn, mình là Krabbe",bio:"Đây là phần giới thiệu ví dụ. Hãy kể ngắn gọn bạn là ai, bắt đầu chụp từ khi nào, và vì sao khách nên chọn bạn.",style:["Tự nhiên","Ấm áp","Ít dàn dựng"],trait:["Vui vẻ","Hay trò chuyện để khách thoải mái"],gear:""},
@@ -116,7 +115,7 @@ var f=h("div",{c:"card"},[h("b",{t:"Thông tin đặt lịch"}),h("label",{t:"T�
 h("button",{c:"btn",type:"button",style:"margin-top:14px",t:"Đặt lịch qua Instagram",onclick:function(){if(!nm.value.trim()||!ph.value.trim()||!pick){m.textContent="Vui lòng điền tên, số điện thoại và chọn ngày rảnh trên lịch.";return}var p=D.prices[+PK.value]||{g:"",n:""};
 dm("Chào bạn, mình muốn đặt lịch chụp.\nTên: "+nm.value.trim()+"\nSĐT: "+ph.value.trim()+"\nNgày: "+vn(pick)+"\nGói: "+p.g+" - "+p.n+(nt.value.trim()?"\nGhi chú: "+nt.value.trim():""),m)}}),m]);
 put("dat-lich",[h("p",{c:"ey",t:"Đặt lịch"}),h("h2",{t:"Chọn ngày rảnh và gửi thông tin"}),h("p",{c:"sub",t:"Bấm nút, tin nhắn được soạn sẵn và mở Instagram để bạn gửi."}),h("div",{c:"two"},[h("div",{id:"calbox"}),f])]);cal()}
-function reviews(){var k=[h("p",{c:"ey",t:"Đánh giá"}),h("h2",{t:"Khách nói gì"})];
+function reviews(){var k=[h("p",{c:"ey",t:"Đánh giá"}),h("h2",{t:D.reviews.length?"Khách nói gì":"Chia sẻ cảm nhận của bạn"})];
 if(D.reviews.length)k.push(h("div",{c:"rv",style:"margin-top:18px"},D.reviews.map(function(r){var a=h("div",{c:"av"});if(r.a)a.appendChild(h("img",{src:img(r.a),alt:""}));else a.textContent=(r.w||"?").trim().charAt(0).toUpperCase();
 return h("div",{c:"card"},[h("div",{c:"rh"},[a,h("div",{},[h("b",{t:r.w}),h("div",{c:"sr",t:"★".repeat(r.s)})])]),h("p",{t:r.t})])})));
 var m=h("p",{c:"m mu"}),n=h("input"),sc=h("select",{},[5,4,3,2,1].map(function(q){return h("option",{value:String(q),t:q+" sao"})})),t=h("textarea",{rows:"3"});
@@ -129,6 +128,7 @@ if(ph){r.push(h("a",{c:"btn o",href:"https://zalo.me/"+ph,target:"_blank",rel:"n
 put("ft",[h("h2",{t:"Liên hệ"}),h("div",{c:"row",style:"justify-content:center;margin:14px 0 24px"},r),h("p",{c:"mu",t:"© "+now.getFullYear()+" "+D.name})])}
 function draw(){$("lg").textContent=D.name;document.title=D.name+" | "+(D.tag||"Bảng giá, lịch chụp");hero();about();if(err)$("gioi-thieu").prepend(h("p",{c:"card",t:err}));gallery();prices();steps();booking();reviews();faq();foot()}
 load();
+(function(){var f=document.querySelector(".fx"),s=$("dat-lich");if(!window.IntersectionObserver)return;new IntersectionObserver(function(e){f.style.display=e[0].isIntersecting?"none":"flex"},{threshold:.15}).observe(s)})();
 </script>
 </body>
 </html>
