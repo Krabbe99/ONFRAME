@@ -131,7 +131,7 @@ function faq(){put("hoi-dap",[h("p",{c:"ey",t:"Hỏi đáp"}),h("h2",{t:"Câu h�
 function foot(){var ig=D.ig.replace(/^@/,"").trim(),r=[h("a",{c:"btn",href:"https://ig.me/m/"+encodeURIComponent(ig),target:"_blank",rel:"noopener",t:"Nhắn Instagram"}),h("a",{c:"btn o",href:"https://instagram.com/"+encodeURIComponent(ig),target:"_blank",rel:"noopener",t:"Xem trang Instagram"})],ph=D.phone.replace(/\D/g,"");
 if(ph){r.push(h("a",{c:"btn o",href:"https://zalo.me/"+ph,target:"_blank",rel:"noopener",t:"Zalo"}));r.push(h("a",{c:"btn o",href:"tel:"+ph,t:"Gọi "+D.phone}))}
 put("ft",[h("h2",{t:"Liên hệ"}),h("div",{c:"row",style:"justify-content:center;margin:14px 0 24px"},r),h("p",{c:"mu",t:"© "+now.getFullYear()+" "+D.name})])}
-function draw(){$("lg").textContent=D.name;document.title=D.name+" | "+(D.tag||"Bảng giá, lịch chụp");hero();about();if(err)$("gioi-thieu").prepend(h("p",{c:"card",t:err}));gallery();prices();steps();booking();reviews();faq();foot()}
+function draw(){var lg=$("lg");lg.textContent=D.name+" ";lg.appendChild(h("span",{"aria-hidden":"true",t:"🦀"}));document.title=D.name+" | "+(D.tag||"Bảng giá, lịch chụp");hero();about();if(err)$("gioi-thieu").prepend(h("p",{c:"card",t:err}));gallery();prices();steps();booking();reviews();faq();foot()}
 load();
 (function(){var f=document.querySelector(".fx"),s=$("dat-lich");if(!window.IntersectionObserver)return;new IntersectionObserver(function(e){f.style.display=e[0].isIntersecting?"none":"flex"},{threshold:.15}).observe(s)})();
 </script>
