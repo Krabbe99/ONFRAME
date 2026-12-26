@@ -390,23 +390,33 @@ button.qbook:hover{background:var(--acc);color:var(--accink);border-color:var(--
 .cday .spips i.no{background:var(--warn);opacity:.38}
 .cday:not(.empty):not(.past):not(.busy):hover{border-color:var(--acc);transform:translateY(-2px)}
 .cday.free::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--ok);opacity:.85;margin-top:2px}
+.cday.ask{border:1px dashed color-mix(in srgb,var(--acc) 58%,var(--line));background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+.cday.ask small{color:var(--acc);font-weight:700}
+.cday .ask-q{display:none;font:800 10px/1 "SVN-Gilroy",sans-serif;color:var(--acc);margin-top:1px}
 .cday.part{border-color:color-mix(in srgb,var(--warn) 46%,var(--line));background:color-mix(in srgb,var(--warn) 10%,var(--bg))}
 .cday.part small{color:var(--warn)}
 .cday.busy{background:color-mix(in srgb,var(--line) 42%,transparent);border-color:transparent;color:var(--mute);text-decoration:line-through;opacity:.62;cursor:not-allowed}
 .cday.past{opacity:.28;cursor:default;border-color:transparent;background:transparent}
 .cday.today{box-shadow:inset 0 0 0 1.5px var(--acc)}
-.cday.pick{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--accink)!important;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 36%,transparent)}
-.cday.pick small{color:var(--accink)!important;opacity:.92}
+.cday.pick{background:var(--acc)!important;border:1px solid var(--acc)!important;color:var(--accink)!important;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 36%,transparent)}
+.cday.pick small,.cday.pick .ask-q{color:var(--accink)!important;opacity:.92}
 .cday.pick::after,.cday.pick .spips i.ok{background:var(--accink)!important}
 .cday.pick .spips i.no{background:var(--accink)!important;opacity:.32}
 .cday.empty{border:0;background:none;cursor:default;pointer-events:none}
-.cal-leg{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mute)}
+.cal-leg{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mute)}
 .cal-leg span{display:inline-flex;align-items:center;gap:6px}
 .cal-leg i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .cal-leg i.l-free{background:var(--ok)}
+.cal-leg i.l-ask{background:transparent;border:1.5px dashed var(--acc)}
 .cal-leg i.l-part{background:var(--warn)}
 .cal-leg i.l-busy{background:var(--mute);opacity:.5}
-.cal-note{margin:10px 0 0;font-size:12.5px;color:var(--mute);line-height:1.5}
+.cal-note{margin:10px 0 0;font-size:12.5px;color:var(--mute);line-height:1.55}
+.ask-tip{
+  margin:0 0 14px;padding:10px 13px;border-radius:11px;
+  border:1px dashed color-mix(in srgb,var(--acc) 48%,var(--line));
+  background:color-mix(in srgb,var(--acc) 8%,var(--bg));
+  font-size:13px;line-height:1.5;color:var(--ink)
+}
 
 /* Composer Form */
 .comp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -709,8 +719,9 @@ footer a:hover{text-decoration:underline}
   .cday{min-height:48px}
 }
 @media(max-width:560px){
-  .cday.part small{display:none}
+  .cday.part small,.cday.ask small{display:none}
   .cday.part .spips{display:inline-flex}
+  .cday.ask .ask-q{display:block}
   .cal-wk,.cal-days{gap:4px}
   .cal-card,.comp-card{padding:18px 16px}
 }
@@ -940,6 +951,13 @@ footer a:hover{text-decoration:underline}
 const SHEET_ID = "1w2noB-ulD725o4vbCvbI5bbJJdOPcZb2hSXF0umvwnE";
 const FOLDER = "Anh/";
 const PORTFOLIO_URL = "https://krabbe99.github.io/portfolio/";
+/* Lịch làm việc cố định (áp dụng đến hết tháng 3/2027 — đổi enabled:false hoặc sửa until khi cần) */
+const AUTO_WORK_SCHEDULE = {
+  enabled: true,
+  until: "2027-03-31",
+  busyDays: [1, 2, 3, 4, 5], // Thứ 2 – Thứ 6: tự động bận cả ngày
+  askDays: [6]               // Thứ 7: hiển thị "Hỏi lịch" (nhắn trước để kiểm tra sắp xếp)
+};
 /* ================================= */
 
 /* Instant initial snapshot (auto-synced with live Google Sheets on load) */
@@ -1552,6 +1570,17 @@ function renderSteps(){
 }
 
 /* 5. Render Interactive Booking Studio */
+function getDayState(k){
+  const dt = pd(k);
+  const td = iso(now);
+  const sheetMask = D.busy[k] || 0;
+  const inWorkWin = AUTO_WORK_SCHEDULE.enabled && dt && k >= td && k <= AUTO_WORK_SCHEDULE.until;
+  const dow = dt ? dt.getDay() : -1;
+  const autoBusy = inWorkWin && AUTO_WORK_SCHEDULE.busyDays.includes(dow);
+  const mask = autoBusy ? 7 : sheetMask;
+  const isAsk = inWorkWin && AUTO_WORK_SCHEDULE.askDays.includes(dow) && mask < 7;
+  return { mask, autoBusy, isAsk };
+}
 function busyShortLabel(mk){
   const busy = [], free = [];
   CA.forEach((c, i) => (mk & (1 << i) ? busy : free).push(c[0].toLowerCase()));
@@ -1559,12 +1588,15 @@ function busyShortLabel(mk){
 }
 function buildBookingMessage(){
   const pkg = D.prices[pickPkgIdx];
+  const st = pickDate ? getDayState(pickDate) : { isAsk: false };
   const lines = [`Chào ${D.name}! Mình muốn đặt lịch chụp:`];
   if(pkg) lines.push(`• Gói chụp: ${pkg.n}${pkg.t ? " (" + pkg.t + ")" : ""} – ${money(pkg.p)}`);
-  lines.push(`• Ngày dự kiến: ${pickDate ? vn(pickDate) : "(chưa chọn ngày)"}`);
+  lines.push(`• Ngày dự kiến: ${pickDate ? vn(pickDate) + (st.isAsk ? " (Thứ 7 – lịch linh hoạt)" : "") : "(chưa chọn ngày)"}`);
   lines.push(`• Ca chụp: ${pickSession >= 0 ? `${CA[pickSession][0]} (${CA[pickSession][1]})` : "(nhờ bạn tư vấn ca phù hợp)"}`);
   if(pickNote.trim()) lines.push(`• Ghi chú: ${pickNote.trim()}`);
-  lines.push("Nhờ bạn kiểm tra lịch và xác nhận giúp mình nhé!");
+  lines.push(st.isAsk
+    ? "Vì là Thứ 7 nên nhờ bạn kiểm tra giúp xem có sắp xếp nhận chụp được không nhé!"
+    : "Nhờ bạn kiểm tra lịch và xác nhận giúp mình nhé!");
   return lines.join("\n");
 }
 
@@ -1579,27 +1611,32 @@ function renderBooking(){
   for(let i = 0; i < off; i++) dayCells += `<div class="cday empty" aria-hidden="true"></div>`;
   for(let d = 1; d <= daysInMonth; d++){
     const k = iso(new Date(y, m, d));
-    const mk = D.busy[k] || 0;
+    const st = getDayState(k);
+    const mk = st.mask;
     const isBusy = mk === 7;
     const isPast = k < td;
     const isPart = mk > 0 && !isBusy && !isPast;
-    const isFree = !mk && !isPast;
+    const isAsk = st.isAsk && !isPart && !isPast;
+    const isFree = !mk && !isPast && !isAsk;
     const isToday = k === td;
     const isPick = pickDate === k;
-    const cls = ["cday", isBusy?"busy":"", isPast?"past":"", isPart?"part":"", isFree?"free":"", isToday?"today":"", isPick?"pick":""].filter(Boolean).join(" ");
-    const aria = `${vn(k)}${isBusy?" — bận cả ngày":isPast?" — đã qua":isPart?" — "+busyShortLabel(mk):" — rảnh cả ngày"}`;
+    const cls = ["cday", isBusy?"busy":"", isPast?"past":"", isPart?"part":"", isAsk?"ask":"", isFree?"free":"", isToday?"today":"", isPick?"pick":""].filter(Boolean).join(" ");
+    const aria = `${vn(k)}${isBusy?(st.autoBusy?" — bận lịch làm việc":" — bận cả ngày"):isPast?" — đã qua":isPart?" — "+busyShortLabel(mk):isAsk?" — Thứ 7 nhắn hỏi trước":" — rảnh cả ngày"}`;
     const pips = isPart ? `<span class="spips" aria-hidden="true">${[0,1,2].map(i=>`<i class="${(mk&(1<<i))?'no':'ok'}"></i>`).join("")}</span>` : "";
-    dayCells += `<button type="button" class="${cls}" data-day="${k}" ${isPast||isBusy?"disabled":""} aria-label="${esc(aria)}" aria-pressed="${isPick}"><strong>${d}</strong>${isPart?`<small>${esc(busyShortLabel(mk))}</small>${pips}`:""}</button>`;
+    const sub = isPart ? `<small>${esc(busyShortLabel(mk))}</small>${pips}` : (isAsk ? `<small>Hỏi lịch</small><span class="ask-q" aria-hidden="true">?</span>` : "");
+    dayCells += `<button type="button" class="${cls}" data-day="${k}" ${isPast||isBusy?"disabled":""} aria-label="${esc(aria)}" aria-pressed="${isPick}"><strong>${d}</strong>${sub}</button>`;
   }
 
-  // Ensure selected session isn't busy for picked date
-  const curMask = pickDate ? (D.busy[pickDate] || 0) : 0;
+  // Clear picked date if it became busy; keep selected session valid
+  const pickState = pickDate ? getDayState(pickDate) : { mask: 0, isAsk: false };
+  if(pickDate && pickState.mask === 7){ pickDate = ""; pickSession = -1; }
+  const curMask = pickDate ? pickState.mask : 0;
   if(pickSession >= 0 && (curMask & (1 << pickSession))) pickSession = -1;
 
   $("dlWrap").innerHTML = `
     <p class="ey">Lịch rảnh &amp; Đặt lịch</p>
     <h2>Chọn ngày, ca chụp &amp; chốt lịch</h2>
-    <p class="sub">Lịch bận được đồng bộ trực tiếp từ bảng lịch của mình. Chọn ngày rảnh, ca mong muốn và gói chụp để tạo tin nhắn đặt lịch tự động.</p>
+    <p class="sub">Lịch bận được đồng bộ trực tiếp từ bảng lịch của mình. Chọn ngày phù hợp, ca mong muốn và gói chụp để tạo tin nhắn đặt lịch tự động.</p>
     <div class="book-grid">
       <div class="card cal-card">
         <div class="cal-head">
@@ -1614,17 +1651,20 @@ function renderBooking(){
         <div class="cal-days" id="calDays">${dayCells}</div>
         <div class="cal-leg">
           <span><i class="l-free"></i>Còn trống</span>
+          <span><i class="l-ask"></i>Hỏi lịch (T7)</span>
           <span><i class="l-part"></i>Bận một phần</span>
           <span><i class="l-busy"></i>Bận cả ngày</span>
         </div>
-        <p class="cal-note">Bấm vào một ngày còn trống để chọn ca chụp ở khung bên cạnh.</p>
+        <p class="cal-note">Từ nay đến hết tháng 3/2027: Thứ 2–Thứ 6 bận lịch làm việc, Thứ 7 linh hoạt (nhắn hỏi trước), Chủ nhật nhận lịch bình thường.</p>
       </div>
 
       <div class="card comp-card">
         <div class="comp-head">
           <h3>Tạo tin nhắn đặt lịch</h3>
-          <span class="date-badge">${pickDate ? "📅 " + vn(pickDate) : "Chọn ngày bên lịch"}</span>
+          <span class="date-badge">${pickDate ? "📅 " + vn(pickDate) + (pickState.isAsk ? " · T7" : "") : "Chọn ngày bên lịch"}</span>
         </div>
+
+        ${pickDate && pickState.isAsk ? `<p class="ask-tip">💬 <strong>Thứ 7 lịch linh hoạt:</strong> Mình có lịch làm việc T2–T7, bạn cứ chọn ca dự kiến rồi nhắn hỏi trước để mình kiểm tra khả năng sắp xếp nhé!</p>` : ""}
 
         <div class="fld">
           <label>Ca chụp ${pickDate ? `(ngày ${vn(pickDate)})` : "(có thể chọn sau)"}</label>
@@ -1667,7 +1707,7 @@ function renderBooking(){
     const b = e.target.closest("[data-day]");
     if(!b || b.disabled) return;
     pickDate = b.dataset.day;
-    const mk = D.busy[pickDate] || 0;
+    const mk = getDayState(pickDate).mask;
     if(pickSession < 0 || (mk & (1 << pickSession))){
       const firstOpen = CA.findIndex((_, i) => !(mk & (1 << i)));
       pickSession = firstOpen;
