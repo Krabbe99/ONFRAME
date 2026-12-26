@@ -1,0 +1,38 @@
+name: Sync FrameVis Calendar
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-framevis
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync FrameVis Bookings to busy-calendar.json
+        env:
+          FRAMEVIS_ICS_URL: ${{ secrets.FRAMEVIS_ICS_URL }}
+          STAFF_FILTER: "ONFRAME.Krabbe"
+        run: python3 scripts/sync_framevis.py
+
+      - name: Commit updated busy-calendar.json if changed
+        run: |
+          if [ -n "$(git status --porcelain busy-calendar.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add busy-calendar.json
+            git commit -m "chore: sync FrameVis Bookings busy schedule"
+            git push
+          else
+            echo "No changes to commit."
+          fi

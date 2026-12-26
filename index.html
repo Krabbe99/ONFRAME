@@ -1119,15 +1119,26 @@ function parseCsv(t){
   return r;
 }
 function fetchTab(n){
-  return fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(n)}`)
+  return fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(n)}`, {cache:"no-store"})
     .then(x => { if(!x.ok) throw 0; return x.text(); })
     .then(t => parseCsv(t).slice(1).filter(r => r.join("").trim()))
     .catch(() => null);
 }
+function fetchCalendarBusy(){
+  return fetch(`busy-calendar.json?t=${Math.floor(Date.now()/60000)}`, {cache:"no-store"})
+    .then(x => { if(!x.ok) throw 0; return x.json(); })
+    .then(j => (j && typeof j.busy === "object" && j.busy) ? j.busy : null)
+    .catch(() => null);
+}
 function loadSheets(){
   if(!SHEET_ID || SHEET_ID === "DAN_ID_BANG_TINH_VAO_DAY") return;
-  Promise.all(["Chung","GioiThieu","Gia","LichBan","DanhGia","AnhMau","QuyTrinh","HoiDap"].map(fetchTab)).then(a => {
-    if(a.every(x => x === null)){
+  Promise.all([
+    ...["Chung","GioiThieu","Gia","LichBan","DanhGia","AnhMau","QuyTrinh","HoiDap"].map(fetchTab),
+    fetchCalendarBusy()
+  ]).then(a => {
+    const calBusy = a[8];
+    const sheetTabs = a.slice(0, 8);
+    if(sheetTabs.every(x => x === null) && !calBusy){
       err = "Hiện đang hiển thị dữ liệu lưu sẵn (chưa kết nối được Google Sheets).";
       renderAll();
       return;
@@ -1159,16 +1170,24 @@ function loadSheets(){
         g:(r[0]||"").trim(), n:r[1]||"", p:r[2]||"", t:r[3]||"", c:r[4]||"", i:sp(r[5]), note:r[6]||""
       }));
     }
-    if(a[3]){
+    if(a[3] || calBusy){
       D.busy = {};
-      a[3].forEach(r => {
-        const f = pd(r[0]), t = pd(r[1]) || f, m = cm(r[2]);
-        if(!f) return;
-        for(let d = new Date(f), k = 0; d <= t && k < 400; d.setDate(d.getDate()+1), k++){
-          const key = iso(d);
-          D.busy[key] = (D.busy[key] || 0) | m;
-        }
-      });
+      if(a[3]){
+        a[3].forEach(r => {
+          const f = pd(r[0]), t = pd(r[1]) || f, m = cm(r[2]);
+          if(!f) return;
+          for(let d = new Date(f), k = 0; d <= t && k < 400; d.setDate(d.getDate()+1), k++){
+            const key = iso(d);
+            D.busy[key] = (D.busy[key] || 0) | m;
+          }
+        });
+      }
+      if(calBusy){
+        Object.keys(calBusy).forEach(key => {
+          const m = Number(calBusy[key]) || 0;
+          if(m > 0) D.busy[key] = (D.busy[key] || 0) | m;
+        });
+      }
     }
     if(a[4]){
       D.reviews = a[4].map(r => ({
