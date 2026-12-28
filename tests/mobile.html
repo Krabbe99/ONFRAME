@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ONFRAME · Kiểm tra màn hình nhỏ</title>
+<style>body{background:#fceef4;font:14px system-ui;margin:8px;color:#402537}button{margin:3px;padding:8px;background:white;border:1px solid #bd7392;border-radius:10px}iframe{border:1px solid #bb7194;background:white}output{display:block;white-space:pre-line;margin:6px}</style>
+<nav></nav><output></output><iframe title="ONFRAME" src="../?mobile-check=1" allow="autoplay 'none'"></iframe>
+<script>
+const screenFrame=document.querySelector("iframe"),result=document.querySelector("output");
+function size(w,h){screenFrame.width=w;screenFrame.height=h}
+const sizes=[[320,568],[360,800],[375,667],[390,844],[414,896],[430,932],[768,1024],[844,390],[915,412]];
+function add(label,f){const b=document.createElement("button");b.textContent=label;b.onclick=f;document.querySelector("nav").append(b)}
+for(const [w,h] of sizes)add(w+"×"+h,()=>size(w,h));
+size(414,896);
+add("Kiểm tra bố cục",async()=>{
+ const d=screenFrame.contentDocument;
+ await d.fonts.ready;
+ result.textContent="";
+ for(const [w,h] of sizes){
+ size(w,h);
+ await new Promise(resolve=>setTimeout(resolve,450));
+ const box=e=>e.getBoundingClientRect(),issues=new Set();
+ const crab=box(d.querySelector("#mcBtn"));
+ for(const el of d.querySelectorAll("header a,header button,#mobCta,#btt")){
+ const r=box(el);
+ if(r.width&&r.left<crab.right&&r.right>crab.left&&r.top<crab.bottom&&r.bottom>crab.top)issues.add("mascot "+el.className)
+ }
+ for(const el of d.querySelectorAll("header .wrap,main section,.hero,.cal-card,.comp-card,.nav-acts,.faq-item,.pcard,.crow,.rv-grid,.sess-grid,.btns,footer,.cal-days,.grid,.reel,.about-grid,main h1,main h2,main button,main input,main select,main textarea")){
+ const r=box(el);if(!r.width)continue;
+ if(r.left< -2||r.right>w+2||el.scrollWidth>el.clientWidth+3&&el.tagName!=="SELECT"&&el.tagName!=="INPUT")issues.add(el.id||el.className||el.tagName)
+ }
+ if(d.documentElement.scrollWidth>w+1)issues.add("page");
+ result.textContent+=w+"×"+h+" "+(issues.size?[...issues].join(", "):"OK")+"\n"
+ }
+ size(414,896)
+});
+</script></html>
