@@ -779,7 +779,7 @@ button.ig-sub{background:none;border:0;padding:4px 0;cursor:pointer;width:100%}
 .rv.in{opacity:1;transform:none}
 
 /* Responsive */
-@media(max-width:900px){
+@media(max-width:1024px){
   .hero-grid,.reel,.steps-wrap,.book-grid,.about-grid{grid-template-columns:1fr;gap:28px}
   .reel .cover{aspect-ratio:16/10;min-height:0}
   .bts-card{max-width:380px;margin:0 auto}
@@ -866,7 +866,7 @@ button.ig-sub{background:none;border:0;padding:4px 0;cursor:pointer;width:100%}
 #ofMusic[aria-pressed=true]{background:var(--acc);color:var(--accink)}
 @media(prefers-reduced-motion:no-preference){#ofMusic[aria-pressed=true] i{animation-name:ofBeat;animation-duration:.61s;animation-direction:alternate;animation-iteration-count:infinite}}
 @keyframes ofBeat{from{transform:scaleY(.32)}to{transform:scaleY(1.16)}}
-@media(max-width:900px){
+@media(max-width:1024px){
   .nav .wrap{padding:0 10px 0 50px;gap:5px}
   .logo .crab{display:none}
   .nav .logo{min-width:0;display:block;overflow:hidden;text-overflow:ellipsis;font-size:clamp(13px,4vw,18px)}
@@ -878,7 +878,7 @@ button.ig-sub{background:none;border:0;padding:4px 0;cursor:pointer;width:100%}
   .mascot .mc-bub{pointer-events:none}
 }
 @media(max-width:360px){.nav .wrap{padding-right:5px;padding-left:46px}.nav-cta{padding:0 6px}.nav-acts{gap:2px}#theme,#ofMusic{width:32px;height:34px}}
-@media(max-width:900px){
+@media(max-width:1024px){
  .nav nav{display:none}
  .hero-grid,.book-grid,.steps-wrap,.about-grid,.reel{grid-template-columns:minmax(0,1fr)}
  .book-grid>*,.about-grid>*,.reel>*,.steps-wrap>*,.hero-grid>*,.ct>*,.crow>*{min-width:0}
@@ -914,7 +914,7 @@ button.ig-sub{background:none;border:0;padding:4px 0;cursor:pointer;width:100%}
  .mob-cta.show{display:none}
 }
 .mobile-top{display:none}
-@media(max-width:900px){
+@media(max-width:1024px){
  #mobCta,#btt{display:none}
  .mobile-top{display:block;width:max-content;margin:12px auto;padding:10px 18px;border:1px solid var(--line);border-radius:24px;text-decoration:none;color:var(--acc)}
  body{padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2651,7 +2651,7 @@ btt.addEventListener("click", () => scrollTo({top:0, behavior: RM ? "auto" : "sm
   const head = $("mcHead"), ears = $("mcEars"), face = $("mcFace"), eyes = $("mcEyes"), glasses = $("mcGlasses"), hat = $("mcHat"), hatEyes = $("mcHatEyes");
   if(!wrap || !btn || !head) return;
   document.body.appendChild(wrap);
-  const compact=matchMedia("(max-width:900px)");
+  const compact=matchMedia("(max-width:1024px)");
   const key="onframe.crab.xy.1";
   const clamp=(v,max)=>Math.max(0,Math.min(v,max));
   let pos=null,drag=null,peek=null,blockClick=false;
