@@ -1131,8 +1131,16 @@ const AUTO_WORK_SCHEDULE = {
 const travelBands=[0,15,25,35,45,60,85];
 function travelFee(km){return 50000*(travelBands.filter(min=>km>=min).length-1)}
 function feeDescription(){return travelBands.map((min,i)=>(i===0?"Dưới 15 km miễn phí":"Từ "+min+(i<6?" đến dưới "+travelBands[i+1]:"")+" km là "+travelFee(min).toLocaleString("vi-VN")+" ₫")).join(". ")+"."}
+const hours={"Nửa ngày":"Buổi sáng","Cả ngày":"Bắt đầu 7:00–7:30, kết thúc 17:00"};
+function applyHours(rows){
+  for(const [label,value] of rows){
+    const t={"Giờ chụp nửa ngày":"Nửa ngày","Giờ chụp cả ngày":"Cả ngày"}[label.trim()];
+    if(t && value?.trim())hours[t]=value.trim();
+  }
+}
+function deposit(){return D.faq.find(([q])=>/đặt cọc|tiền cọc/i.test(q))?.[1]||D.faq[0]?.[1]||""}
 function shootTime(t){
-  return t==="Nửa ngày"?"Buổi sáng":t==="Cả ngày"?"Bắt đầu 7:00–7:30, kết thúc 17:00":"";
+  return Object.hasOwn(hours,t)?hours[t]:"";
 }
 function fixedTime(){return shootTime(D.prices[pickPkgIdx]?.t)}
 function sessions(){
@@ -1155,16 +1163,16 @@ const D = {
     gear: "Sony A6400; Tamron 17-70 f2.8; Viltrox 56 f1.2; TTArtisans 7.5 f2"
   },
   prices: [
-    {g:"Kỷ yếu",n:"Kỷ yếu cá nhân",p:"600.000",t:"Nửa ngày",c:"15 ảnh chỉnh sửa",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Phí đi lại tính riêng nếu trên 20km"},
-    {g:"Kỷ yếu",n:"Kỷ yếu cá nhân",p:"1.000.000",t:"Cả ngày",c:"15 ảnh chỉnh sửa",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Phí đi lại tính riêng nếu trên 20km"},
-    {g:"Kỷ yếu",n:"Kỷ yếu nhóm 2",p:"1.000.000",t:"Nửa ngày",c:"15 ảnh chỉnh sửa",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Chi phí tổng cho 2 người · Phí đi lại tính riêng nếu trên 20km"},
-    {g:"Kỷ yếu",n:"Kỷ yếu nhóm 2",p:"1.500.000",t:"Cả ngày",c:"15 ảnh chỉnh sửa",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Chi phí tổng cho 2 người · Phí đi lại tính riêng nếu trên 20km"},
-    {g:"Kỷ yếu",n:"Kỷ yếu nhóm",p:"Liên hệ",t:"Nửa ngày",c:"15 ảnh chỉnh sửa",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Chi phí tổng cho nhóm · Phí đi lại tính riêng nếu trên 20km"},
-    {g:"Kỷ yếu",n:"Kỷ yếu nhóm",p:"Liên hệ",t:"Cả ngày",c:"15 ảnh chỉnh sửa",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Chi phí tổng cho nhóm · Phí đi lại tính riêng nếu trên 20km"},
-    {g:"Tốt nghiệp",n:"Tốt nghiệp cá nhân",p:"600.000",t:"3 giờ",c:"15 ảnh chỉnh sửa",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Phí đi lại tính riêng nếu trên 20km"},
-    {g:"Tốt nghiệp",n:"Tốt nghiệp cá nhân",p:"1.000.000",t:"6 giờ",c:"15 ảnh chỉnh sửa",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Phí đi lại tính riêng nếu trên 20km"},
-    {g:"Cá nhân",n:"Cá nhân theo giờ",p:"250.000",t:"1 giờ",c:"10 ảnh chỉnh sửa",i:["1 địa điểm","Trả full ảnh gốc"],note:"Phí đi lại tính riêng nếu trên 20km"},
-    {g:"Thương mại",n:"Chụp thương mại",p:"800.000",t:"Nửa ngày",c:"",i:["1 địa điểm","Trả full ảnh gốc"],note:"Phí đi lại tính riêng nếu trên 20km"}
+    {g:"Kỷ yếu",n:"Kỷ yếu cá nhân",p:"600.000",t:"Nửa ngày",c:"15 ảnh chỉnh sửa/người",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:""},
+    {g:"Kỷ yếu",n:"Kỷ yếu cá nhân",p:"1.000.000",t:"Cả ngày",c:"15 ảnh chỉnh sửa/người",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:""},
+    {g:"Kỷ yếu",n:"Kỷ yếu nhóm 2",p:"1.000.000",t:"Nửa ngày",c:"15 ảnh chỉnh sửa/người",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Chi phí tổng cho 2 người"},
+    {g:"Kỷ yếu",n:"Kỷ yếu nhóm 2",p:"1.500.000",t:"Cả ngày",c:"15 ảnh chỉnh sửa/người",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Chi phí tổng cho 2 người"},
+    {g:"Kỷ yếu",n:"Kỷ yếu nhóm",p:"Liên hệ",t:"Nửa ngày",c:"15 ảnh chỉnh sửa/người",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Chi phí tổng cho nhóm"},
+    {g:"Kỷ yếu",n:"Kỷ yếu nhóm",p:"Liên hệ",t:"Cả ngày",c:"15 ảnh chỉnh sửa/người",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:"Chi phí tổng cho nhóm"},
+    {g:"Tốt nghiệp",n:"Tốt nghiệp cá nhân",p:"600.000",t:"3 giờ",c:"15 ảnh chỉnh sửa/người",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:""},
+    {g:"Tốt nghiệp",n:"Tốt nghiệp cá nhân",p:"1.000.000",t:"6 giờ",c:"15 ảnh chỉnh sửa/người",i:["1 địa điểm","Đầy đủ phụ kiện","Trả full ảnh gốc"],note:""},
+    {g:"Cá nhân",n:"Cá nhân theo giờ",p:"250.000",t:"1 giờ",c:"10 ảnh chỉnh sửa",i:["1 địa điểm","Trả full ảnh gốc"],note:""},
+    {g:"Thương mại",n:"Chụp thương mại",p:"800.000",t:"Nửa ngày",c:"",i:["1 địa điểm","Trả full ảnh gốc"],note:""}
   ],
   gal: [
     ...["1","2","3","4","5","6"].map(k=>({g:"Kỷ yếu",m:"Concept Áo dài",f:`kyyeu-aodai-${k}.jpg`,c:""})),
@@ -1393,7 +1401,7 @@ function parseCsv(t){
   return r;
 }
 function fetchTab(n){
-  return fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(n)}`, {cache:"no-store"})
+  return fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(n)}&t=${Math.floor(Date.now()/60000)}`, {cache:"no-store"})
     .then(x => { if(!x.ok) throw 0; return x.text(); })
     .then(t => parseCsv(t).slice(1).filter(r => r.join("").trim()))
     .catch(() => null);
@@ -1404,12 +1412,24 @@ function fetchCalendarBusy(){
     .then(j => (j && typeof j.busy === "object" && j.busy) ? j.busy : null)
     .catch(() => null);
 }
+let sheetSnapshot="",loadingSheets=false;
 function loadSheets(){
+  if(loadingSheets)return;
   if(!SHEET_ID || SHEET_ID === "DAN_ID_BANG_TINH_VAO_DAY") return;
-  Promise.all([
+  loadingSheets=true;
+  return Promise.all([
     ...["Chung","GioiThieu","Gia","LichBan","DanhGia","AnhMau","QuyTrinh","HoiDap"].map(fetchTab),
     fetchCalendarBusy()
   ]).then(a => {
+    const snapshot=JSON.stringify(a);
+    if(snapshot===sheetSnapshot)return;
+    if(sheetSnapshot && document.activeElement?.matches('input,textarea,select'))return;
+    if(sheetSnapshot){
+      const old=JSON.parse(sheetSnapshot);
+      a.forEach((x,i)=>{if(x===null)a[i]=old[i]});
+      if(JSON.stringify(a)===sheetSnapshot)return;
+    }
+    sheetSnapshot=JSON.stringify(a);
     const calBusy = a[8];
     const sheetTabs = a.slice(0, 8);
     if(sheetTabs.every(x => x === null) && !calBusy){
@@ -1420,6 +1440,7 @@ function loadSheets(){
     err = "";
     const c = a[0];
     if(c){
+      applyHours(c);
       const v = i => c[i] && c[i][1] ? c[i][1].trim() : "";
       D.name = v(0) || D.name;
       D.tag = v(1) || D.tag;
@@ -1491,7 +1512,7 @@ function loadSheets(){
     if(a[6] && a[6].length) D.steps = a[6].map(r => [r[0], r[1]||""]);
     if(a[7] && a[7].length) D.faq = a[7].map(r => [r[0], r[1]||""]);
     renderAll();
-  });
+  }).finally(()=>{loadingSheets=false});
 }
 
 /* Split brand name cleanly for signature 2-tone H1 */
@@ -1826,16 +1847,11 @@ function polishCopy(){
   if(D.about.bio.includes("Thợ lỏd và lười"))D.about.bio="Mình thích những khoảnh khắc cả nhóm quên mất có máy ảnh ở đó. Cứ trò chuyện, trêu nhau như mọi ngày, còn góc chụp để mình lo.";
   for(const p of D.prices){
     p.t=p.t.trim();
-    if(/^15 ảnh chỉnh( sửa)?$/i.test(p.c.trim()))p.c="15 ảnh chỉnh sửa/người";
-    p.note=cleanNote(p.note).replace(/(\s*·\s*)?Phí đi lại tính riêng nếu trên 20\s*km\.?$/i,"");
-    if(p.n==="Kỷ yếu nhóm")p.note=p.note.replace("Chi phí tổng cho 2 người","Báo giá theo số người");
+    p.note=cleanNote(p.note);
     if(p.n==="Kỷ yếu nhóm 2")p.n="Kỷ yếu 2 người";
     p.i=p.i.map(x=>x==="Trả full ảnh gốc"?"Nhận toàn bộ ảnh gốc":x);
   }
-  for(const row of D.faq){
-    if(row[0].trim()==="Đặt cọc bao nhiêu?")row[1]="Cọc cố định 30% để giữ lịch.";
-    if(row[0].trim()==="Có tính phí đi lại không?")row[1]=feeDescription();
-  }
+
 }
 
 function renderPrices(){
@@ -1877,7 +1893,7 @@ function renderPrices(){
         </article>
       `).join("")}
     </div>
-    <p class="of-info">Cọc cố định 30% · Miễn phí đi lại dưới 15 km. <a href="#hoi-dap">Xem phí, tiền cọc và thời gian trả ảnh</a></p>
+    <p class="of-info">${esc(deposit())} <a href="#hoi-dap">Xem phí, tiền cọc và thời gian trả ảnh</a></p>
   `;
 
   const switches=()=>$("giaWrap").querySelectorAll("[data-duration]");
@@ -1926,7 +1942,7 @@ function renderSteps(){
     <p class="sub">Quy trình gọn gàng, báo giá rõ từ đầu và hỗ trợ tư vấn concept trước ngày chụp.</p>
     <div class="steps-wrap">
       <div class="steps-side">
-        <div class="pillar rv"><small>01 · Giữ lịch chắc chắn</small><strong>Đặt cọc minh bạch</strong><p>Cọc 30% để chốt lịch chụp riêng cho bạn, xác nhận giờ giấc và địa điểm ngay qua Instagram.</p></div>
+        <div class="pillar rv"><small>01 · Giữ lịch chắc chắn</small><strong>Đặt cọc minh bạch</strong><p>${esc(deposit())} Xác nhận giờ và địa điểm qua Instagram.</p></div>
         <div class="pillar rv"><small>02 · Trả ảnh nhanh</small><strong>Ảnh gốc 1–2 ngày · Retouch 7 ngày</strong><p>Nhận đủ ảnh gốc để tự chọn những khung hình ưng ý nhất trước khi chỉnh màu chi tiết.</p></div>
         <div class="pillar rv"><small>03 · Không khí thoải mái</small><strong>Hỗ trợ tạo dáng tự nhiên</strong><p>Dù bạn ít chụp ảnh hay ngại ống kính, mình luôn trò chuyện và gợi ý góc đẹp nhẹ nhàng.</p></div>
       </div>
@@ -1956,7 +1972,7 @@ function getDayState(k){
   const rawMask = autoBusy ? 7 : sheetMask;
   const mask = fixedTime() ? ((rawMask & (D.prices[pickPkgIdx].t==="Cả ngày"?3:1))?7:0) : rawMask;
   const isAsk = inWorkWin && AUTO_WORK_SCHEDULE.askDays.includes(dow) && mask < 7;
-  return { mask, autoBusy, isAsk };
+  return { mask, rawMask, autoBusy, isAsk };
 }
 function busyShortLabel(mk){
   const busy = [], free = [];
@@ -1991,7 +2007,7 @@ function renderBooking(){
   for(let d = 1; d <= daysInMonth; d++){
     const k = iso(new Date(y, m, d));
     const st = getDayState(k);
-    const mk = st.mask;
+    const mk = st.rawMask;
     const isBusy = mk === 7;
     const isPast = k < td;
     const isPart = mk > 0 && !isBusy && !isPast;
@@ -2033,8 +2049,9 @@ function renderBooking(){
           <span><i class="l-free"></i>Còn trống</span>
           <span><i class="l-ask"></i>Hỏi lịch (T7)</span>
           <span><i class="l-part"></i>Bận một phần</span>
-          <span><i class="l-busy"></i>${fixedTime()?"Không trống cho gói này":"Bận cả ngày"}</span>
+          <span><i class="l-busy"></i>Bận cả ngày</span>
         </div>
+        <p class="cal-note">Ngày màu vàng vẫn còn ca trống. Ba chấm lần lượt là sáng, chiều, tối. Bấm vào ngày để kiểm tra gói đang chọn.</p>
         <p class="cal-note">Từ nay đến hết tháng 3/2027: Thứ 2–Thứ 6 bận lịch làm việc, Thứ 7 linh hoạt (nhắn hỏi trước), Chủ nhật nhận lịch bình thường.</p>
       </div>
 
@@ -2086,6 +2103,12 @@ function renderBooking(){
   $("calDays").addEventListener("click", e => {
     const b = e.target.closest("[data-day]");
     if(!b || b.disabled) return;
+    const state=getDayState(b.dataset.day);
+    if(state.mask===7){
+      const open=CA.filter((_,i)=>!(state.rawMask & (1<<i))).map(c=>c[0].toLowerCase()).join(", ");
+      showToast(open?"Còn ca "+open+". Gói này cần "+(D.prices[pickPkgIdx].t==="Cả ngày"?"cả sáng và chiều":"buổi sáng")+". Hãy đổi gói hoặc ngày.":"Ngày này đã kín lịch.");
+      return;
+    }
     pickDate = b.dataset.day;
     const mk = getDayState(pickDate).mask;
     if(pickSession < 0 || (mk & (1 << pickSession))){
@@ -2668,6 +2691,7 @@ btt.addEventListener("click", () => scrollTo({top:0, behavior: RM ? "auto" : "sm
 
 renderAll();
 loadSheets();
+setInterval(()=>{if(!document.hidden)loadSheets()},180000);
 </script>
 </body>
 </html>
