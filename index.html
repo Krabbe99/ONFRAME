@@ -878,6 +878,41 @@ button.ig-sub{background:none;border:0;padding:4px 0;cursor:pointer;width:100%}
   .mascot .mc-bub{pointer-events:none}
 }
 @media(max-width:360px){.nav .wrap{padding-right:5px;padding-left:46px}.nav-cta{padding:0 6px}.nav-acts{gap:2px}#theme,#ofMusic{width:32px;height:34px}}
+@media(max-width:900px){
+ .nav nav{display:none}
+ .hero-grid,.book-grid,.steps-wrap,.about-grid,.reel{grid-template-columns:minmax(0,1fr)}
+ .book-grid>*,.about-grid>*,.reel>*,.steps-wrap>*,.hero-grid>*,.ct>*,.crow>*{min-width:0}
+ .inp{font-size:16px;min-width:0;max-width:100%}
+ .msg-prev,.crow,.faq-a,.gcap{overflow-wrap:anywhere}
+ .nav-cta,#theme,#ofMusic,.cal-btn,.cal-today{min-height:40px}
+ .cal-btn{width:40px}
+ .cal-head,.cal-nav{flex-wrap:wrap}
+ .cal-head{row-gap:8px}
+ .sess{min-width:0;padding-inline:3px;text-align:center}
+ .sess small{white-space:normal}
+ .crow{grid-template-columns:42px minmax(0,1fr) auto;gap:8px}
+ .cl b{display:none}
+ .grid,.rv-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}
+ .mascot .mc-btn{transform:none}
+ .mob-cta{max-width:calc(100vw - 134px);white-space:nowrap;justify-content:center}
+ #btt{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:400px){
+ .cal-title{font-size:16px}
+ .cal-head{justify-content:center}
+ .cal-card,.comp-card{padding:14px 10px}
+ .cal-wk,.cal-days{gap:3px}
+ .btns{gap:8px}
+ .hero .btns .btn{padding-inline:13px}
+ .wrap:not(.nav .wrap){padding-inline:14px}
+ .gstage{padding-inline:36px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .gstage{min-height:0;padding-block:4px}
+ .gstage img{max-height:56dvh}
+ .gfoot{padding-block:5px}
+ .mob-cta.show{display:none}
+}
 </style>
 </head>
 <body>
@@ -2490,47 +2525,54 @@ function renderAll(){
 }
 
 
-// Share the existing portfolio soundtrack. No request until the listener opts in.
+// Reuse the portfolio soundtrack. Resume on a trusted gesture if autoplay is restricted.
 (()=>{
-  const button=$("ofMusic");
-  const track=new Audio();
-  track.preload="none";track.loop=true;
-  let ctx,gain;
+  const button=$("ofMusic"),track=new Audio();
+  track.loop=true; track.volume=.045;
+  track.src="/portfolio/assets/audio/bgm.mp3";
+  let ctx,gain,wanted=true,attempt=0;
   function sync(){
-    const active=!track.paused;
+    const active=!track.paused&&(!ctx||ctx.state==="running");
     button.setAttribute("aria-pressed",String(active));
     button.title=active?"Tắt nhạc nền":"Bật nhạc nền";
     button.setAttribute("aria-label",button.title);
   }
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    ctx=new AC();gain=ctx.createGain();gain.gain.value=.045;
+    gain.connect(ctx.destination);ctx.createMediaElementSource(track).connect(gain);
+    track.volume=1;ctx.addEventListener("statechange",sync);
+  }catch{ctx=null;gain=null}
   for(const ev of ["playing","pause","error"])track.addEventListener(ev,sync);
-  button.addEventListener("click",async()=>{
-    if(!track.paused){track.pause();sync();return}
-    if(!track.src){
-      track.src="/portfolio/assets/audio/bgm.mp3";
-      track.volume=.045;
-      try{
-        const AC=window.AudioContext||window.webkitAudioContext;
-        ctx=new AC();gain=ctx.createGain();gain.gain.value=0;
-        gain.connect(ctx.destination);
-        ctx.createMediaElementSource(track).connect(gain);
-        track.volume=1;
-      }catch{ctx=null;gain=null}
-    }
+  async function start(manual=false){
+    const token=++attempt;
     try{
-      const ready=ctx?ctx.resume():Promise.resolve();
       if(gain){
         gain.gain.cancelScheduledValues(ctx.currentTime);
         gain.gain.setValueAtTime(0,ctx.currentTime);
         gain.gain.linearRampToValueAtTime(.045,ctx.currentTime+.55);
       }
-      await Promise.all([ready,track.play()]);sync();
+      const ready=ctx&&ctx.state!=="running"?ctx.resume():Promise.resolve();
+      await Promise.all([track.play(),ready]);
+      if(token===attempt)sync();
     }catch(e){
-      if(e.name==="AbortError")return;
-      track.pause();sync();showToast("Chưa phát được nhạc. Bạn thử lại nhé.");
+      if(token!==attempt)return;
+      sync();
+      if(manual&&e.name!=="AbortError")showToast("Chưa phát được nhạc. Bạn thử lại nhé.");
     }
+  }
+  function unlock(e){
+    if(!wanted||e.target.closest?.("#ofMusic"))return;
+    if(track.paused||ctx&&ctx.state!=="running")start();
+  }
+  for(const type of ["click","keydown","touchend"])document.addEventListener(type,unlock,{capture:true,passive:true});
+  button.addEventListener("click",()=>{
+    if(!track.paused&&(!ctx||ctx.state==="running")){
+      wanted=false;attempt++;track.pause();sync();
+    }else{wanted=true;start(true)}
   });
+  start();
 })();
-
 /* Theme Toggle */
 const root = document.documentElement;
 const themeMeta = document.querySelector('meta[name="theme-color"]');
