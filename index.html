@@ -850,6 +850,14 @@ button.ig-sub{background:none;border:0;padding:4px 0;cursor:pointer;width:100%}
 @keyframes ofPulse{0%{box-shadow:0 0 0 0 var(--acc2)}100%{box-shadow:0 0 0 12px transparent}}
 @media(max-width:520px){#priceTabs{display:flex;flex-wrap:wrap;gap:7px}#priceTabs .tab{padding:10px 13px}.of-switch{display:flex}.of-switch button{flex:1;padding:12px 8px}.pcard .phead{flex-wrap:wrap}}
 
+
+.mascot{position:fixed;z-index:24;margin:0;bottom:auto;right:auto;left:0;top:0;touch-action:none}
+.mc-btn{cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.mc-btn svg{pointer-events:none}
+.mascot.dragging .mc-btn{cursor:grabbing;transform:none}
+.mascot .mc-bub{max-width:min(238px,calc(100vw - 24px))}
+.mascot.below .mc-bub{bottom:auto;top:calc(100% + 10px)}
+@media(max-width:1179px){.mascot .mc-btn{width:56px;height:61px}}
 </style>
 </head>
 <body>
@@ -911,7 +919,7 @@ button.ig-sub{background:none;border:0;padding:4px 0;cursor:pointer;width:100%}
     <div class="wrap">
       <div class="mascot" id="mascot">
         <div class="mc-bub" id="mcBub" aria-live="polite">Chào bạn! Mình là Quân Cua · ONFRAME 🦀</div>
-        <button class="mc-btn" id="mcBtn" type="button" aria-label="Mascot Quân Cua đội mũ cua — bấm để tương tác">
+        <button class="mc-btn" id="mcBtn" type="button" aria-label="Quân Cua — kéo để di chuyển, bấm để trò chuyện, dùng phím mũi tên để di chuyển">
           <svg class="mc-svg" viewBox="0 0 144 156" fill="none" aria-hidden="true">
             <defs>
               <radialGradient id="mcAuraG" cx="50%" cy="54%" r="48%"><stop offset="0%" stop-color="#ff7ab5" stop-opacity=".28"/><stop offset="68%" stop-color="#d6246e" stop-opacity=".07"/><stop offset="100%" stop-color="#d6246e" stop-opacity="0"/></radialGradient>
@@ -1123,7 +1131,7 @@ const AUTO_WORK_SCHEDULE = {
 const travelBands=[0,15,25,35,45,60,85];
 function travelFee(km){return 50000*(travelBands.filter(min=>km>=min).length-1)}
 function feeDescription(){return travelBands.map((min,i)=>(i===0?"Dưới 15 km miễn phí":"Từ "+min+(i<6?" đến dưới "+travelBands[i+1]:"")+" km là "+travelFee(min).toLocaleString("vi-VN")+" ₫")).join(". ")+"."}
-const hours={"Nửa ngày":"Buổi sáng hoặc buổi chiều","Cả ngày":"Bắt đầu 7:00–7:30, kết thúc 17:00"};
+const hours={"Nửa ngày":"Sáng, chiều hoặc tối","Cả ngày":"Bắt đầu 7:00–7:30, kết thúc 17:00"};
 function applyHours(rows){
   for(const [label,value] of rows){
     const t={"Giờ chụp nửa ngày":"Nửa ngày","Giờ chụp cả ngày":"Cả ngày"}[label.trim()];
@@ -1137,7 +1145,6 @@ function shootTime(t){
 function fixedTime(){return shootTime(D.prices[pickPkgIdx]?.t)}
 function sessions(){
   const t=D.prices[pickPkgIdx]?.t;
-  if(t==="Nửa ngày")return CA.slice(0,2);
   return t==="Cả ngày"?[[t,shootTime(t)]]:CA;
 }
 const D = {
@@ -1957,7 +1964,7 @@ function getDayState(k){
   const autoBusy = inWorkWin && AUTO_WORK_SCHEDULE.busyDays.includes(dow);
   const rawMask = autoBusy ? 7 : sheetMask;
   const duration=D.prices[pickPkgIdx]?.t;
-  const mask=duration==="Cả ngày"?((rawMask&3)?7:0):duration==="Nửa ngày"?(rawMask|4):rawMask;
+  const mask=duration==="Cả ngày"?((rawMask&3)?7:0):rawMask;
   const isAsk = inWorkWin && AUTO_WORK_SCHEDULE.askDays.includes(dow) && mask < 7;
   return { mask, rawMask, autoBusy, isAsk };
 }
@@ -1983,8 +1990,10 @@ function buildBookingMessage(){
 function renderBooking(){
   if(pickDate && getDayState(pickDate).mask===7){pickDate="";pickSession=-1;}
   if(pickDate && sessions().length===1)pickSession=0;
-  else if(pickDate && sessions().length===2 && getDayState(pickDate).mask & 3)
-    pickSession=(getDayState(pickDate).mask & 1)?1:0;
+  else if(pickDate){
+    const m=getDayState(pickDate).mask;
+    if([3,5,6].includes(m))pickSession=CA.findIndex((_,i)=>!(m & (1<<i)));
+  }
   const y = mo.getFullYear(), m = mo.getMonth();
   const td = iso(now);
   const isCurrentMonth = y === now.getFullYear() && m === now.getMonth();
@@ -2095,7 +2104,7 @@ function renderBooking(){
     const state=getDayState(b.dataset.day);
     if(state.mask===7){
       const open=CA.filter((_,i)=>!(state.rawMask & (1<<i))).map(c=>c[0].toLowerCase()).join(", ");
-      showToast(open?"Còn ca "+open+". Gói này cần "+(D.prices[pickPkgIdx].t==="Cả ngày"?"cả sáng và chiều":"buổi sáng hoặc chiều")+". Hãy đổi gói hoặc ngày.":"Ngày này đã kín lịch.");
+      showToast(open?"Còn ca "+open+". Gói này cần "+(D.prices[pickPkgIdx].t==="Cả ngày"?"cả sáng và chiều":"một ca trống")+". Hãy đổi gói hoặc ngày.":"Ngày này đã kín lịch.");
       return;
     }
     pickDate = b.dataset.day;
@@ -2510,6 +2519,82 @@ btt.addEventListener("click", () => scrollTo({top:0, behavior: RM ? "auto" : "sm
   const wrap = $("mascot"), btn = $("mcBtn"), bub = $("mcBub");
   const head = $("mcHead"), ears = $("mcEars"), face = $("mcFace"), eyes = $("mcEyes"), glasses = $("mcGlasses"), hat = $("mcHat"), hatEyes = $("mcHatEyes");
   if(!wrap || !btn || !head) return;
+  document.body.appendChild(wrap);
+  const key="onframe.crab.xy.1";
+  const clamp=(v,max)=>Math.max(0,Math.min(v,max));
+  let pos=null,drag=null,peek=null,blockClick=false;
+  try{
+    const p=JSON.parse(localStorage.getItem(key));
+    if(Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))pos=p;
+  }catch{}
+  function bounds(){
+    return [Math.max(0,document.documentElement.clientWidth-wrap.offsetWidth-16),Math.max(0,innerHeight-wrap.offsetHeight-(innerWidth>=1180?22:88))];
+  }
+  function place(x,y,save){
+    const [w,h]=bounds();
+    x=clamp(x-8,w); y=clamp(y-8,h);
+    wrap.style.left=(8+x)+"px";
+    wrap.style.top=(8+y)+"px";
+    wrap.classList.toggle("below",y<116);
+    bub.style.left=Math.min(0,document.documentElement.clientWidth-20-x-bub.offsetWidth)+"px";
+    if(save){
+      pos=[x/(w||1),y/(h||1)];
+      try{localStorage.setItem(key,JSON.stringify(pos))}catch{}
+    }
+  }
+  function rest(){
+    const [w,h]=bounds();
+    if(pos)place(8+pos[0]*w,8+pos[1]*h);
+    else place(w>1020?16:8,h+8);
+  }
+  function stopPeek(){if(peek){peek.cancel();peek=null}}
+  rest();
+  addEventListener("resize",()=>{stopPeek();rest()});
+  btn.addEventListener("pointerdown",e=>{
+    if(!e.isPrimary||e.button!==0||drag)return;
+    const r=wrap.getBoundingClientRect();
+    stopPeek();blockClick=false;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,l:r.left,t:r.top,moved:false};
+    btn.setPointerCapture(e.pointerId);
+  });
+  btn.addEventListener("pointermove",e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)<6)return;
+    drag.moved=true;wrap.classList.remove("say");wrap.classList.add("dragging");
+    place(drag.l+dx,drag.t+dy);
+  });
+  function release(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    blockClick=drag.moved;
+    if(drag.moved)place(wrap.offsetLeft,wrap.offsetTop,true);
+    wrap.classList.remove("dragging");drag=null;
+  }
+  for(const ev of ["pointerup","pointercancel","lostpointercapture"])btn.addEventListener(ev,release);
+  btn.addEventListener("keydown",e=>{
+    const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(!step)return;
+    e.preventDefault();stopPeek();
+    place(wrap.offsetLeft+step[0]*20,wrap.offsetTop+step[1]*20,true);
+  });
+  btn.addEventListener("click",e=>{
+    if(blockClick&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+    blockClick=false;stopPeek();
+    place(wrap.offsetLeft,wrap.offsetTop);
+  },true);
+  function schedulePeek(){
+    setTimeout(()=>{
+      schedulePeek();
+      if(RM||document.hidden||document.querySelector("dialog[open]")||drag||peek||wrap.matches(":hover, .say")||btn.matches(":focus-visible")||document.activeElement?.matches("textarea,input,select")||!wrap.animate)return;
+      const left=wrap.offsetLeft, w=wrap.offsetWidth, vw=document.documentElement.clientWidth;
+      const side=left+w/2<vw/2?-1:1;
+      const edge=side<0?-left:vw-left-w;
+      const frame=(amount,deg,offset)=>({transform:"translateX("+(edge+side*w*amount)+"px) rotate("+(deg*side)+"deg)",offset});
+      const a=peek=wrap.animate([{transform:"none",offset:0},frame(.74,0,.23),frame(.29,-18,.4),frame(.34,-12,.65),frame(.66,0,.78),{transform:"none",offset:1}],{duration:3400,easing:"ease-in-out"});
+      a.onfinish=()=>{if(peek===a)peek=null};
+    },35000+Math.random()*30000);
+  }
+  if(!RM)schedulePeek();
   const msgs = [
     "Chào bạn! Mình là Quân Cua · ONFRAME 🦀",
     "Bấm vào từng concept để xem full bộ ảnh nét căng nha 📸",
