@@ -2,7 +2,7 @@
 <html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
-<title>ONFRAME.Krabbe – Chụp kỷ yếu, tốt nghiệp, gia đình</title>
+<title>ONFRAME.Krabbe – Chụp kỷ yếu, tốt nghiệp &amp; chân dung</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdf4f7">
 <meta name="description" content="ONFRAME.Krabbe — Ảnh mẫu kỷ yếu, tốt nghiệp, bảng giá chi tiết, kiểm tra lịch rảnh và đặt lịch chụp nhanh qua Instagram.">
@@ -823,6 +823,41 @@ button.ig-sub{background:none;border:0;padding:4px 0;cursor:pointer;width:100%}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ONFRAME · tirages et comparateur */
+.hero-media{min-width:0}
+.id-stage{isolation:isolate}
+.id-rig{z-index:1}
+.of-print{position:absolute;top:51%;width:115px;aspect-ratio:4/5;object-fit:cover;border:6px solid white;border-bottom-width:19px;background:white;border-radius:4px;box-shadow:0 10px 24px #30102230;pointer-events:none;transform:rotate(var(--angle))}
+.of-print:first-child{left:-60px;--angle:-14deg}
+.of-print:nth-child(2){right:-52px;top:21%;--angle:13deg}
+@media(min-width:1160px){.hero-grid{gap:100px;margin-right:48px}}
+@media(max-width:1159px){.of-print{display:none}}
+.of-rate{font-size:14px;color:var(--mute);font-weight:600;margin:14px 0 0}
+.of-rate a{color:var(--acc);text-underline-offset:4px}
+#priceTabs{margin-bottom:14px}
+.of-switch{display:inline-flex;flex-wrap:wrap;max-width:100%;padding:4px;border-radius:18px;background:var(--panel);border:1px solid var(--line);margin-bottom:22px;gap:4px}
+.of-switch button{border:0;background:transparent;color:var(--mute);font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:11px 19px;border-radius:14px}
+.of-switch button[aria-pressed=true]{color:var(--accink);background:var(--acc)}
+#priceGrid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+#priceGrid .pcard{min-width:0}
+.of-info{margin-top:18px;color:var(--mute);font-size:14px;line-height:1.65}
+.of-info a{color:var(--acc);text-underline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .of-print{animation:ofFan .7s .36s cubic-bezier(.16,1,.3,1) both;transition:translate .4s ease}
+ .id-stage:hover .of-print:first-child{translate:-7px 4px}
+ .id-stage:hover .of-print:nth-child(2){translate:7px -4px}
+ .of-switch button{transition:background-color .2s,color .2s}
+ .of-switch button[aria-pressed=true]{animation:ofSnap .24s ease-out}
+ .pcard .price{animation:ofShow .32s ease-out both}
+ .of-flash{animation:ofPulse .85s .35s ease-out}
+}
+@keyframes ofFan{from{opacity:0;transform:translateY(16px) scale(.82) rotate(0deg)}to{opacity:1;transform:rotate(var(--angle))}}
+@keyframes ofSnap{from{transform:scale(.94)}to{transform:scale(1)}}
+@keyframes ofShow{from{opacity:.25;translate:0 6px}to{opacity:1;translate:0 0}}
+@keyframes ofPulse{0%{box-shadow:0 0 0 0 var(--acc2)}100%{box-shadow:0 0 0 12px transparent}}
+@media(max-width:520px){#priceTabs{display:flex;flex-wrap:wrap;gap:7px}#priceTabs .tab{padding:10px 13px}.of-switch{display:flex}.of-switch button{flex:1;padding:12px 8px}.pcard .phead{flex-wrap:wrap}}
+
 </style>
 </head>
 <body>
@@ -1394,9 +1429,12 @@ function loadSheets(){
       };
     }
     if(a[2] && a[2].length){
+      const prior=D.prices[pickPkgIdx];
       D.prices = a[2].map(r => ({
         g:(r[0]||"").trim(), n:r[1]||"", p:r[2]||"", t:r[3]||"", c:r[4]||"", i:sp(r[5]), note:r[6]||""
       }));
+      polishCopy();
+      pickPkgIdx=Math.max(0,D.prices.findIndex(p=>prior && prior.g===p.g && prior.n===p.n && prior.t===p.t));
     }
     if(a[3] || calBusy){
       D.busy = {};
@@ -1486,15 +1524,16 @@ function renderHero(){
           <span class="mtag">📍 ${esc(areaShort)}</span>
         </div>
         <p class="role">${esc(D.tag)}</p>
-        <p class="lead">Ghi lại khoảnh khắc tự nhiên, ấm áp và ít dàn dựng — xem trước ảnh mẫu, bảng giá minh bạch, kiểm tra lịch rảnh theo ca và chốt lịch nhanh qua Instagram.</p>
+        <p class="lead">Một bộ ảnh tự nhiên, ấm áp và ít dàn dựng. Xem ảnh mẫu, chọn gói và tìm ca chụp còn trống ngay bên dưới.</p>
         <div class="btns">
           <a class="btn p" href="#dat-lich">Đặt lịch ngay</a>
           <a class="btn" href="#anh">Xem ảnh mẫu</a>
           <a class="btn soft" href="#gia">Bảng giá</a>
         </div>
+        ${startingPrice()}
       </div>
       <div class="hero-media">
-        <div class="id-stage">
+        <div class="id-stage">${printPair(concepts)}
           <div class="id-rig" id="idRig">
             <div class="id-lanyard" aria-hidden="true"></div>
             <div class="id-clip" aria-hidden="true"></div>
@@ -1665,7 +1704,7 @@ function renderGallery(){
 function prefillConceptAndScroll(conceptName, groupName){
   pickNote = `Concept mong muốn: ${conceptName}`;
   const matchIdx = D.prices.findIndex(p => p.g.toLowerCase() === String(groupName || "").toLowerCase());
-  if(matchIdx >= 0) pickPkgIdx = matchIdx;
+  if(matchIdx >= 0){ pickPkgIdx = matchIdx; rememberPackage(); renderPrices(); }
   renderBooking();
   $("dat-lich").scrollIntoView({behavior: RM ? "auto" : "smooth"});
   showToast(`Đã chọn sẵn "${conceptName}" trong mục đặt lịch ✨`);
@@ -1745,12 +1784,54 @@ addEventListener("keydown", e => {
 });
 
 /* 3. Render Pricing */
+const durations = new Map();
+function rememberPackage(){
+  const pkg=D.prices[pickPkgIdx];
+  if(!pkg) return;
+  psel=pkg.g;
+  durations.set(pkg.g,pkg.t);
+}
+function comparePackages(){
+  const all=D.prices.map((p,idx)=>({...p,_idx:idx})).filter(p=>psel==="Tất cả"||p.g===psel);
+  const times=psel==="Tất cả"?[]:uq(all.map(p=>p.t).filter(Boolean));
+  const active=times.includes(durations.get(psel))?durations.get(psel):times[0];
+  return {times,active,list:times.length<2?all:all.filter(p=>!p.t||p.t===active)};
+}
+function startingPrice(){
+  const rates=D.prices.filter(p=>p.g==="Kỷ yếu"||p.g==="Tốt nghiệp").map(p=>Number(String(p.p).replace(/\D/g,""))).filter(n=>n>0);
+  return rates.length?'<p class="of-rate">Kỷ yếu &amp; tốt nghiệp từ <a href="#gia">'+Math.min(...rates).toLocaleString("vi-VN")+' ₫</a></p>':"";
+}
+function printPair(concepts){
+  if(!matchMedia("(min-width:1160px)").matches || concepts.length<2)return "";
+  return [concepts[0],concepts[concepts.length-1]].map(c=>'<img class="of-print" src="'+esc(imgUrl(c.items[0].f))+'" alt="" decoding="async" onerror="this.hidden=true">').join("");
+}
+
+function durationPicker(times,active){
+  if(times.length<2)return "";
+  return '<div class="of-switch" role="group" aria-label="Thời lượng chụp">'+times.map(t=>'<button type="button" data-duration aria-pressed="'+(t===active)+'">'+esc(t)+'</button>').join("")+'</div>';
+}
+function polishCopy(){
+  if(D.tag.trim()==="Chụp kỷ yếu, tốt nghiệp, gia đình")D.tag="Chụp kỷ yếu, tốt nghiệp & chân dung";
+  if(D.about.bio.includes("Thợ lỏd và lười"))D.about.bio="Mình thích những khoảnh khắc cả nhóm quên mất có máy ảnh ở đó. Cứ trò chuyện, trêu nhau như mọi ngày, còn góc chụp để mình lo.";
+  for(const p of D.prices){
+    p.t=p.t.trim();
+    p.note=cleanNote(p.note).replace(/(\s*·\s*)?Phí đi lại tính riêng nếu trên 20\s*km\.?$/i,"");
+    if(p.n==="Kỷ yếu nhóm")p.note=p.note.replace("Chi phí tổng cho 2 người","Báo giá theo số người");
+    if(p.n==="Kỷ yếu nhóm 2")p.n="Kỷ yếu 2 người";
+    p.i=p.i.map(x=>x==="Trả full ảnh gốc"?"Nhận toàn bộ ảnh gốc":x);
+  }
+  for(const row of D.faq){
+    if(row[1].includes("biết bợ"))row[1]="Mức cọc giữ lịch thông thường là 30%. Bạn có thể nhắn mình để trao đổi về mức cọc 20%.";
+    if(row[1].includes("Từ 15-20km có giá")||row[1].includes("Từ 15–20km: 100k"))row[1]="Miễn phí trong nội thành dưới 15 km. Từ 15 đến 20 km là 100.000 ₫. Các mốc từ 30, 60 và 90 km lần lượt là 150.000 ₫, 200.000 ₫ và 250.000 ₫. Với quãng đường trên 20 đến dưới 30 km, hãy gửi địa điểm để mình báo phí cụ thể.";
+  }
+}
+
 function renderPrices(){
   const rawGroups = uq(D.prices.map(x => x.g));
   const tabs = [...rawGroups, "Tất cả"];
   if(!psel || !tabs.includes(psel)) psel = rawGroups[0] || "Tất cả";
 
-  const list = D.prices.map((p, idx) => ({...p, _idx: idx})).filter(p => psel === "Tất cả" || p.g === psel);
+  const {list,times,active}=comparePackages();
   const chkSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
 
   $("giaWrap").innerHTML = `
@@ -1760,6 +1841,7 @@ function renderPrices(){
     <div class="tabs" id="priceTabs">
       ${tabs.map(g => `<button class="tab" type="button" aria-pressed="${g === psel}" data-pcat="${esc(g)}">${esc(g)}</button>`).join("")}
     </div>
+    ${durationPicker(times,active)}
     <div class="pgrid" id="priceGrid">
       ${list.map((p, i) => `
         <article class="card pcard pop${p._idx === pickPkgIdx ? " sel" : ""}" style="animation-delay:${Math.min(i,6)*42}ms">
@@ -1781,13 +1863,21 @@ function renderPrices(){
         </article>
       `).join("")}
     </div>
+    <p class="of-info">Gửi mình địa điểm chụp để xác nhận phí đi lại. <a href="#hoi-dap">Xem phí, tiền cọc và thời gian trả ảnh</a></p>
   `;
 
+  const switches=()=>$("giaWrap").querySelectorAll("[data-duration]");
+  switches().forEach((btn,i)=>btn.onclick=()=>{
+    durations.set(psel,times[i]);
+    renderPrices();
+    switches()[i].focus({preventScroll:true});
+  });
   $("priceTabs").addEventListener("click", e => {
     const b = e.target.closest("[data-pcat]");
     if(!b) return;
     psel = b.dataset.pcat;
     renderPrices();
+    $("priceTabs").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
   });
   $("priceGrid").addEventListener("click", e => {
     const dmBtn = e.target.closest("[data-dm-pkg]");
@@ -1802,8 +1892,10 @@ function renderPrices(){
     const b = e.target.closest("[data-pick-pkg]");
     if(!b) return;
     pickPkgIdx = Number(b.dataset.pickPkg);
+    durations.set(D.prices[pickPkgIdx].g,D.prices[pickPkgIdx].t);
     renderPrices();
     renderBooking();
+    $("pkgSelect").classList.add("of-flash");
     $("dat-lich").scrollIntoView({behavior: RM ? "auto" : "smooth"});
     const pkg = D.prices[pickPkgIdx];
     if(pkg) showToast(`Đã chọn gói ${pkg.n} (${pkg.t || money(pkg.p)}) ✨`);
@@ -1995,6 +2087,7 @@ function renderBooking(){
 
   $("pkgSelect").addEventListener("change", e => {
     pickPkgIdx = Number(e.target.value);
+    rememberPackage();
     $("msgPreview").innerHTML = `<b>Tin nhắn sẽ sao chép sẵn</b>${esc(buildBookingMessage())}`;
     renderPrices();
   });
@@ -2340,6 +2433,7 @@ function bindSpotlight(box, sel){
 }
 
 function renderAll(){
+  polishCopy();
   renderHero();
   renderGallery();
   renderPrices();
