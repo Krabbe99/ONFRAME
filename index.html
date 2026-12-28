@@ -619,6 +619,76 @@ footer a:hover{text-decoration:underline}
 }
 .gbook-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
 
+/* Instagram DM Handoff Confirmation Dialog */
+.igmodal{
+  border:1px solid color-mix(in srgb,var(--acc) 36%,var(--line));border-radius:22px;padding:0;
+  background:var(--panel);color:var(--ink);width:min(94vw,470px);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;
+  box-shadow:0 28px 72px rgba(18,8,20,.45),0 0 0 1px color-mix(in srgb,var(--acc) 14%,transparent)
+}
+.igmodal::backdrop{background:rgba(16,8,18,.68);backdrop-filter:blur(8px)}
+.igmodal[open]{animation:cinemaOpen .28s cubic-bezier(.16,1,.3,1) both}
+.igh-bar{
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 16px 14px 20px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)
+}
+.igh-title-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+.igh-ic{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af);color:#fff
+}
+.igh-bar h3{font:800 17px/1.2 "SVN-Gilroy",sans-serif;color:var(--ink)}
+.igh-bar small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.igh-x{
+  flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;
+  transition:border-color .2s ease,color .2s ease,transform .2s ease
+}
+.igh-x:hover{border-color:var(--acc);color:var(--acc);transform:rotate(90deg)}
+.igh-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.igh-status{
+  display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:13px;
+  font:700 13.5px/1.35 "NANG Mont",sans-serif;
+  background:color-mix(in srgb,var(--ok) 13%,var(--bg));border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line));color:var(--ok)
+}
+.igh-status.warn{
+  background:color-mix(in srgb,var(--warn) 14%,var(--bg));border-color:color-mix(in srgb,var(--warn) 46%,var(--line));color:var(--warn)
+}
+.igh-steps{
+  display:grid;gap:8px;padding:12px 14px;border-radius:14px;
+  background:color-mix(in srgb,var(--acc) 6%,var(--bg));border:1px solid var(--line);font-size:13.5px;line-height:1.45
+}
+.igh-step{display:flex;align-items:flex-start;gap:10px;color:var(--ink)}
+.igh-step b{
+  flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;margin-top:1px;
+  background:var(--acc);color:var(--accink);font:800 11.5px "SVN-Gilroy",sans-serif
+}
+.igh-step strong{font-weight:700;color:var(--ink)}
+.igh-msgbox{display:flex;flex-direction:column;gap:6px}
+.igh-msghead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.igh-msghead span{font:700 11.5px "SVN-Gilroy",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.igh-recopy{
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 11px;border-radius:99px;
+  font:600 12px "NANG Mont",sans-serif;cursor:pointer;transition:border-color .2s ease,color .2s ease,background-color .2s ease
+}
+.igh-recopy:hover{border-color:var(--acc);color:var(--acc)}
+.igh-recopy.ok{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.igh-text{
+  width:100%;min-height:118px;max-height:210px;padding:11px 13px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--acc) 42%,var(--line));
+  background:var(--bg);color:var(--ink);font:500 13px/1.55 "NANG Mont",sans-serif;resize:none;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--acc) 45%,var(--line)) transparent
+}
+.igh-text:focus{outline:none;border-color:var(--acc)}
+.igh-acts{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+.igh-open{width:100%;padding:13px 18px;font-size:15px;text-align:center}
+.igh-alt{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding-top:4px;font-size:12.5px;color:var(--mute)
+}
+.igh-alt a{color:var(--acc);font-weight:600;text-decoration:none}
+.igh-alt a:hover{text-decoration:underline}
+button.ig-sub{background:none;border:0;padding:4px 0;cursor:pointer;width:100%}
+
 /* Interactive 2.5D Quân Cua Mascot */
 .mascot{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;margin:0 0 14px;z-index:2;user-select:none}
 .mc-btn{position:relative;width:84px;height:92px;padding:0;border:0;background:none;cursor:pointer;display:block;transition:transform .24s cubic-bezier(.2,.8,.2,1),filter .24s ease;filter:drop-shadow(0 10px 18px rgba(43,22,38,.18))}
@@ -946,6 +1016,42 @@ footer a:hover{text-decoration:underline}
   <div id="lbBody"></div>
 </dialog>
 
+<dialog class="igmodal" id="igHandoff" aria-labelledby="ighHeading">
+  <div class="igh-bar">
+    <div class="igh-title-wrap">
+      <span class="igh-ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <div>
+        <h3 id="ighHeading">Sẵn sàng nhắn Instagram</h3>
+        <small id="ighHandle">@onframe.krabbe</small>
+      </div>
+    </div>
+    <button class="igh-x" id="ighClose" type="button" aria-label="Đóng">×</button>
+  </div>
+  <div class="igh-body">
+    <div class="igh-status" id="ighStatus">✓ Đã sao chép sẵn nội dung tin nhắn!</div>
+    <div class="igh-steps">
+      <div class="igh-step"><b>1</b><span>Bấm nút <strong>Mở Instagram</strong> bên dưới để vào thẳng khung chat.</span></div>
+      <div class="igh-step"><b>2</b><span>Chạm giữ ô <strong>"Nhắn tin…"</strong> → chọn <strong>Dán (Paste)</strong> → <strong>Gửi</strong>.</span></div>
+    </div>
+    <div class="igh-msgbox">
+      <div class="igh-msghead">
+        <span>Nội dung đã sao chép</span>
+        <button class="igh-recopy" id="ighRecopy" type="button">Sao chép lại</button>
+      </div>
+      <textarea class="igh-text" id="ighText" readonly rows="5" aria-label="Nội dung tin nhắn đã sao chép"></textarea>
+    </div>
+    <div class="igh-acts">
+      <a class="btn p igh-open" id="ighOpen" href="https://ig.me/m/onframe.krabbe">Mở Instagram &amp; Dán ngay ↗</a>
+      <div class="igh-alt">
+        <span>Instagram không hỗ trợ tự điền chữ sẵn</span>
+        <a id="ighProfile" href="https://instagram.com/onframe.krabbe" target="_blank" rel="noopener">Mở trang cá nhân ↗</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <script>
 /* ===== CÀI ĐẶT GOOGLE SHEETS ===== */
 const SHEET_ID = "1w2noB-ulD725o4vbCvbI5bbJJdOPcZb2hSXF0umvwnE";
@@ -1078,26 +1184,122 @@ function showToast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
 }
-async function copyText(txt){
+const IS_MOB_UA = /Android|iPhone|iPad|iPod|Instagram|FBAN|FBAV/i.test(navigator.userAgent || "");
+
+function copyTextSync(txt){
   try{
-    await navigator.clipboard.writeText(txt);
-    return true;
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.contentEditable = "true";
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;outline:0;font-size:16px;opacity:0;";
+    document.body.appendChild(ta);
+    ta.focus({preventScroll:true});
+    ta.select();
+    ta.setSelectionRange(0, txt.length);
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return Boolean(ok);
   }catch(_){
-    try{
-      const ta = document.createElement("textarea");
-      ta.value = txt; ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
-      document.body.appendChild(ta); ta.select();
-      const ok = document.execCommand("copy");
-      ta.remove();
-      return ok;
-    }catch(__){ return false; }
+    return false;
   }
 }
-async function openInstagramWithMsg(txt){
-  const ok = await copyText(txt);
-  showToast(ok ? "Đã sao chép tin nhắn mẫu! Dán vào khung chat Instagram nhé ✨" : "Đang mở Instagram — bạn dán nội dung đặt lịch nhé.");
-  window.open(igDmUrl(), "_blank", "noopener");
+async function copyText(txt){
+  const syncOk = copyTextSync(txt);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{
+      await navigator.clipboard.writeText(txt);
+      return true;
+    }catch(_){
+      return syncOk;
+    }
+  }
+  return syncOk;
 }
+
+const ighDlg = $("igHandoff");
+let ighCurrentMsg = "";
+let ighRecopyTimer = 0;
+
+function setIghStatus(ok){
+  const st = $("ighStatus");
+  if(!st) return;
+  st.classList.toggle("warn", !ok);
+  st.textContent = ok
+    ? "✓ Đã sao chép sẵn nội dung tin nhắn!"
+    : "Chạm nút \"Sao chép lại\" bên dưới để chép tin nhắn trước khi mở Instagram nhé.";
+}
+function openInstagramWithMsg(txt, title){
+  const handle = igClean(D.ig);
+  if(!handle){
+    showToast("Chưa cài tài khoản Instagram.");
+    return;
+  }
+  ighCurrentMsg = txt;
+  const syncOk = copyTextSync(txt);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(() => setIghStatus(true)).catch(() => {});
+  }
+
+  $("ighHeading").textContent = title || "Sẵn sàng nhắn Instagram";
+  $("ighHandle").textContent = "@" + handle;
+  $("ighText").value = txt;
+  setIghStatus(syncOk);
+
+  const openBtn = $("ighOpen");
+  const dmHref = igDmUrl();
+  const profHref = igProfileUrl();
+  openBtn.href = dmHref;
+  openBtn.textContent = "Mở Instagram & Dán ngay ↗";
+  if(IS_MOB_UA){
+    openBtn.removeAttribute("target");
+    openBtn.removeAttribute("rel");
+  }else{
+    openBtn.target = "_blank";
+    openBtn.rel = "noopener";
+  }
+
+  const profBtn = $("ighProfile");
+  profBtn.href = profHref;
+  if(IS_MOB_UA){
+    profBtn.removeAttribute("target");
+    profBtn.removeAttribute("rel");
+  }else{
+    profBtn.target = "_blank";
+    profBtn.rel = "noopener";
+  }
+
+  const rc = $("ighRecopy");
+  rc.classList.remove("ok");
+  rc.textContent = "Sao chép lại";
+
+  if(!ighDlg.open) ighDlg.showModal();
+  const tx = $("ighText");
+  tx.style.height = "auto";
+  tx.style.height = Math.min(210, Math.max(118, tx.scrollHeight + 4)) + "px";
+  if(document.activeElement && document.activeElement.tagName === "TEXTAREA") document.activeElement.blur();
+}
+
+$("ighClose").addEventListener("click", () => ighDlg.close());
+ighDlg.addEventListener("click", e => { if(e.target === ighDlg) ighDlg.close(); });
+$("ighText").addEventListener("click", function(){ this.select(); });
+$("ighRecopy").addEventListener("click", async () => {
+  const ok = await copyText(ighCurrentMsg || $("ighText").value);
+  setIghStatus(ok);
+  const rc = $("ighRecopy");
+  rc.classList.toggle("ok", ok);
+  rc.textContent = ok ? "✓ Đã chép!" : "Thử lại";
+  clearTimeout(ighRecopyTimer);
+  ighRecopyTimer = setTimeout(() => { rc.classList.remove("ok"); rc.textContent = "Sao chép lại"; }, 2200);
+  if(ok) showToast("Đã sao chép lại tin nhắn!");
+});
+$("ighOpen").addEventListener("click", () => {
+  copyTextSync(ighCurrentMsg || $("ighText").value);
+  showToast("Đang mở Instagram — chỉ cần bấm Dán (Paste) → Gửi nhé ✨");
+});
+$("ighProfile").addEventListener("click", () => {
+  copyTextSync(ighCurrentMsg || $("ighText").value);
+});
 function pkgLabel(p){
   return [p.n, p.t, money(p.p)].filter(Boolean).join(" · ");
 }
@@ -1534,7 +1736,7 @@ function renderPrices(){
           ${p.note ? `<p class="pnote">${esc(cleanNote(p.note))}</p>` : ""}
           <div class="pacts">
             <button class="btn p full sm" type="button" data-pick-pkg="${p._idx}">${p._idx === pickPkgIdx ? "✓ Đang chọn gói này — Đặt lịch" : "Chọn gói này"}</button>
-            <a class="ig-sub" href="${igDmUrl()}" target="_blank" rel="noopener">Hoặc nhắn Instagram trực tiếp ↗</a>
+            <button class="ig-sub" type="button" data-dm-pkg="${p._idx}">Hoặc nhắn hỏi gói này trên Instagram ↗</button>
           </div>
         </article>
       `).join("")}
@@ -1548,6 +1750,15 @@ function renderPrices(){
     renderPrices();
   });
   $("priceGrid").addEventListener("click", e => {
+    const dmBtn = e.target.closest("[data-dm-pkg]");
+    if(dmBtn){
+      const pkg = D.prices[Number(dmBtn.dataset.dmPkg)];
+      if(pkg){
+        const quickMsg = `Chào ${D.name}! Mình muốn hỏi thêm về gói:\n• Gói chụp: ${pkg.n}${pkg.t ? " (" + pkg.t + ")" : ""} – ${money(pkg.p)}\nNhờ bạn tư vấn lịch trống giúp mình nhé!`;
+        openInstagramWithMsg(quickMsg, "Hỏi lịch gói chụp qua Instagram");
+      }
+      return;
+    }
     const b = e.target.closest("[data-pick-pkg]");
     if(!b) return;
     pickPkgIdx = Number(b.dataset.pickPkg);
@@ -1753,7 +1964,7 @@ function renderBooking(){
     $("msgPreview").innerHTML = `<b>Tin nhắn sẽ sao chép sẵn</b>${esc(buildBookingMessage())}`;
   });
 
-  $("sendBookBtn").addEventListener("click", () => openInstagramWithMsg(buildBookingMessage()));
+  $("sendBookBtn").addEventListener("click", () => openInstagramWithMsg(buildBookingMessage(), "Đặt lịch chụp qua Instagram"));
   $("copyBookBtn").addEventListener("click", async () => {
     const ok = await copyText(buildBookingMessage());
     showToast(ok ? "Đã sao chép tin nhắn đặt lịch vào bộ nhớ tạm!" : "Không thể sao chép tự động, bạn bôi đen tin nhắn ở trên nhé.");
@@ -1886,7 +2097,7 @@ function renderReviews(){
       return;
     }
     const msg = `Đánh giá cho ${D.name}\nTên: ${name}${ig ? "\nInstagram: @" + ig : ""}\nSố sao: ${reviewStars}/5\n${text}\n(Mình có thể gửi kèm ảnh đại diện ở tin nhắn tiếp theo)`;
-    openInstagramWithMsg(msg);
+    openInstagramWithMsg(msg, "Gửi đánh giá qua Instagram");
   });
 
   watchReveal($("dgWrap"));
