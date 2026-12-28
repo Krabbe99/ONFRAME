@@ -1128,6 +1128,17 @@ const AUTO_WORK_SCHEDULE = {
 /* ================================= */
 
 /* Instant initial snapshot (auto-synced with live Google Sheets on load) */
+const travelBands=[0,15,25,35,45,60,85];
+function travelFee(km){return 50000*(travelBands.filter(min=>km>=min).length-1)}
+function feeDescription(){return travelBands.map((min,i)=>(i===0?"Dưới 15 km miễn phí":"Từ "+min+(i<6?" đến dưới "+travelBands[i+1]:"")+" km là "+travelFee(min).toLocaleString("vi-VN")+" ₫")).join(". ")+"."}
+function shootTime(t){
+  return t==="Nửa ngày"?"Buổi sáng":t==="Cả ngày"?"Bắt đầu 7:00–7:30, kết thúc 17:00":"";
+}
+function fixedTime(){return shootTime(D.prices[pickPkgIdx]?.t)}
+function sessions(){
+  const t=D.prices[pickPkgIdx]?.t;
+  return fixedTime()?[[t,shootTime(t)]]:CA;
+}
 const D = {
   name: "ONFRAME.Krabbe",
   tag: "Chụp kỷ yếu, tốt nghiệp, gia đình",
@@ -1170,9 +1181,9 @@ const D = {
     ["Chụp và nhận ảnh","Buổi chụp diễn ra, ảnh được chỉnh và gửi lại cho bạn."]
   ],
   faq: [
-    ["Đặt cọc bao nhiêu?","Cọc 30% để giữ lịch; nếu khách biết bợ có thể giảm xuống 20%."],
+    ["Đặt cọc bao nhiêu?","Cọc cố định 30% để giữ lịch."],
     ["Bao lâu thì nhận ảnh?","Nhận ảnh gốc trong 1–2 ngày. Thời gian trả ảnh sửa chi tiết tầm 7 ngày."],
-    ["Có tính phí đi lại không?","Miễn phí đi lại trong nội thành (<15km). Từ 15–20km: 100k; từ 30km: 150.000đ; từ 60km: 200.000đ; từ 90km: 250.000đ."],
+    ["Có tính phí đi lại không?",feeDescription()],
     ["Dời hoặc hủy lịch thì sao?","Nếu bạn huỷ lịch sau khi cọc, bạn sẽ mất cọc hoàn toàn. Trường hợp bạn muốn dời lịch, nếu vào ngày không bận thì mình sẽ hỗ trợ đổi lịch, còn nếu bận thì lịch sẽ bị huỷ và cọc không được hoàn."]
   ]
 };
@@ -1815,14 +1826,15 @@ function polishCopy(){
   if(D.about.bio.includes("Thợ lỏd và lười"))D.about.bio="Mình thích những khoảnh khắc cả nhóm quên mất có máy ảnh ở đó. Cứ trò chuyện, trêu nhau như mọi ngày, còn góc chụp để mình lo.";
   for(const p of D.prices){
     p.t=p.t.trim();
+    if(/^15 ảnh chỉnh( sửa)?$/i.test(p.c.trim()))p.c="15 ảnh chỉnh sửa/người";
     p.note=cleanNote(p.note).replace(/(\s*·\s*)?Phí đi lại tính riêng nếu trên 20\s*km\.?$/i,"");
     if(p.n==="Kỷ yếu nhóm")p.note=p.note.replace("Chi phí tổng cho 2 người","Báo giá theo số người");
     if(p.n==="Kỷ yếu nhóm 2")p.n="Kỷ yếu 2 người";
     p.i=p.i.map(x=>x==="Trả full ảnh gốc"?"Nhận toàn bộ ảnh gốc":x);
   }
   for(const row of D.faq){
-    if(row[1].includes("biết bợ"))row[1]="Mức cọc giữ lịch thông thường là 30%. Bạn có thể nhắn mình để trao đổi về mức cọc 20%.";
-    if(row[1].includes("Từ 15-20km có giá")||row[1].includes("Từ 15–20km: 100k"))row[1]="Miễn phí trong nội thành dưới 15 km. Từ 15 đến 20 km là 100.000 ₫. Các mốc từ 30, 60 và 90 km lần lượt là 150.000 ₫, 200.000 ₫ và 250.000 ₫. Với quãng đường trên 20 đến dưới 30 km, hãy gửi địa điểm để mình báo phí cụ thể.";
+    if(row[0].trim()==="Đặt cọc bao nhiêu?")row[1]="Cọc cố định 30% để giữ lịch.";
+    if(row[0].trim()==="Có tính phí đi lại không?")row[1]=feeDescription();
   }
 }
 
@@ -1842,6 +1854,7 @@ function renderPrices(){
       ${tabs.map(g => `<button class="tab" type="button" aria-pressed="${g === psel}" data-pcat="${esc(g)}">${esc(g)}</button>`).join("")}
     </div>
     ${durationPicker(times,active)}
+    ${shootTime(active)?`<p style="margin:0 0 18px;font-weight:600">${esc(shootTime(active))}</p>`:""}
     <div class="pgrid" id="priceGrid">
       ${list.map((p, i) => `
         <article class="card pcard pop${p._idx === pickPkgIdx ? " sel" : ""}" style="animation-delay:${Math.min(i,6)*42}ms">
@@ -1853,6 +1866,7 @@ function renderPrices(){
           <div class="price">${esc(money(p.p))}</div>
           ${p.c ? `<div class="pmeta"><span>✨ ${esc(p.c)}</span></div>` : ""}
           <ul class="pfeats">
+            ${psel==="Tất cả" && shootTime(p.t)?`<li>${chkSvg}${esc(shootTime(p.t))}</li>`:""}
             ${p.i.map(item => `<li>${chkSvg}<span>${esc(item)}</span></li>`).join("")}
           </ul>
           ${p.note ? `<p class="pnote">${esc(cleanNote(p.note))}</p>` : ""}
@@ -1863,7 +1877,7 @@ function renderPrices(){
         </article>
       `).join("")}
     </div>
-    <p class="of-info">Gửi mình địa điểm chụp để xác nhận phí đi lại. <a href="#hoi-dap">Xem phí, tiền cọc và thời gian trả ảnh</a></p>
+    <p class="of-info">Cọc cố định 30% · Miễn phí đi lại dưới 15 km. <a href="#hoi-dap">Xem phí, tiền cọc và thời gian trả ảnh</a></p>
   `;
 
   const switches=()=>$("giaWrap").querySelectorAll("[data-duration]");
@@ -1939,7 +1953,8 @@ function getDayState(k){
   const inWorkWin = AUTO_WORK_SCHEDULE.enabled && dt && k >= td && k <= AUTO_WORK_SCHEDULE.until;
   const dow = dt ? dt.getDay() : -1;
   const autoBusy = inWorkWin && AUTO_WORK_SCHEDULE.busyDays.includes(dow);
-  const mask = autoBusy ? 7 : sheetMask;
+  const rawMask = autoBusy ? 7 : sheetMask;
+  const mask = fixedTime() ? ((rawMask & (D.prices[pickPkgIdx].t==="Cả ngày"?3:1))?7:0) : rawMask;
   const isAsk = inWorkWin && AUTO_WORK_SCHEDULE.askDays.includes(dow) && mask < 7;
   return { mask, autoBusy, isAsk };
 }
@@ -1954,7 +1969,7 @@ function buildBookingMessage(){
   const lines = [`Chào ${D.name}! Mình muốn đặt lịch chụp:`];
   if(pkg) lines.push(`• Gói chụp: ${pkg.n}${pkg.t ? " (" + pkg.t + ")" : ""} – ${money(pkg.p)}`);
   lines.push(`• Ngày dự kiến: ${pickDate ? vn(pickDate) + (st.isAsk ? " (Thứ 7 – lịch linh hoạt)" : "") : "(chưa chọn ngày)"}`);
-  lines.push(`• Ca chụp: ${pickSession >= 0 ? `${CA[pickSession][0]} (${CA[pickSession][1]})` : "(nhờ bạn tư vấn ca phù hợp)"}`);
+  lines.push(`• Ca chụp: ${pickSession >= 0 ? `${sessions()[pickSession][0]} (${sessions()[pickSession][1]})` : "(nhờ bạn tư vấn ca phù hợp)"}`);
   if(pickNote.trim()) lines.push(`• Ghi chú: ${pickNote.trim()}`);
   lines.push(st.isAsk
     ? "Vì là Thứ 7 nên nhờ bạn kiểm tra giúp xem có sắp xếp nhận chụp được không nhé!"
@@ -1963,6 +1978,8 @@ function buildBookingMessage(){
 }
 
 function renderBooking(){
+  if(pickDate && getDayState(pickDate).mask===7){pickDate="";pickSession=-1;}
+  if(pickDate && fixedTime())pickSession=0;
   const y = mo.getFullYear(), m = mo.getMonth();
   const td = iso(now);
   const isCurrentMonth = y === now.getFullYear() && m === now.getMonth();
@@ -1983,7 +2000,7 @@ function renderBooking(){
     const isToday = k === td;
     const isPick = pickDate === k;
     const cls = ["cday", isBusy?"busy":"", isPast?"past":"", isPart?"part":"", isAsk?"ask":"", isFree?"free":"", isToday?"today":"", isPick?"pick":""].filter(Boolean).join(" ");
-    const aria = `${vn(k)}${isBusy?(st.autoBusy?" — bận lịch làm việc":" — bận cả ngày"):isPast?" — đã qua":isPart?" — "+busyShortLabel(mk):isAsk?" — Thứ 7 nhắn hỏi trước":" — rảnh cả ngày"}`;
+    const aria = `${vn(k)}${isBusy?(st.autoBusy?" — bận lịch làm việc":" — không trống cho gói này"):isPast?" — đã qua":isPart?" — "+busyShortLabel(mk):isAsk?" — Thứ 7 nhắn hỏi trước":" — rảnh cả ngày"}`;
     const pips = isPart ? `<span class="spips" aria-hidden="true">${[0,1,2].map(i=>`<i class="${(mk&(1<<i))?'no':'ok'}"></i>`).join("")}</span>` : "";
     const sub = isPart ? `<small>${esc(busyShortLabel(mk))}</small>${pips}` : (isAsk ? `<small>Hỏi lịch</small><span class="ask-q" aria-hidden="true">?</span>` : "");
     dayCells += `<button type="button" class="${cls}" data-day="${k}" ${isPast||isBusy?"disabled":""} aria-label="${esc(aria)}" aria-pressed="${isPick}"><strong>${d}</strong>${sub}</button>`;
@@ -1993,11 +2010,12 @@ function renderBooking(){
   const pickState = pickDate ? getDayState(pickDate) : { mask: 0, isAsk: false };
   if(pickDate && pickState.mask === 7){ pickDate = ""; pickSession = -1; }
   const curMask = pickDate ? pickState.mask : 0;
-  if(pickSession >= 0 && (curMask & (1 << pickSession))) pickSession = -1;
+  if(pickSession >= sessions().length || (pickSession >= 0 && (curMask & (1 << pickSession)))) pickSession = -1;
 
   $("dlWrap").innerHTML = `
     <p class="ey">Lịch rảnh &amp; Đặt lịch</p>
     <h2>Chọn ngày, ca chụp &amp; chốt lịch</h2>
+    ${fixedTime()?`<p class="of-info">Lịch theo gói ${esc(D.prices[pickPkgIdx].n)} · ${esc(fixedTime())}</p>`:""}
     <p class="sub">Lịch bận được đồng bộ trực tiếp từ bảng lịch của mình. Chọn ngày phù hợp, ca mong muốn và gói chụp để tạo tin nhắn đặt lịch tự động.</p>
     <div class="book-grid">
       <div class="card cal-card">
@@ -2015,7 +2033,7 @@ function renderBooking(){
           <span><i class="l-free"></i>Còn trống</span>
           <span><i class="l-ask"></i>Hỏi lịch (T7)</span>
           <span><i class="l-part"></i>Bận một phần</span>
-          <span><i class="l-busy"></i>Bận cả ngày</span>
+          <span><i class="l-busy"></i>${fixedTime()?"Không trống cho gói này":"Bận cả ngày"}</span>
         </div>
         <p class="cal-note">Từ nay đến hết tháng 3/2027: Thứ 2–Thứ 6 bận lịch làm việc, Thứ 7 linh hoạt (nhắn hỏi trước), Chủ nhật nhận lịch bình thường.</p>
       </div>
@@ -2031,9 +2049,9 @@ function renderBooking(){
         <div class="fld">
           <label>Ca chụp ${pickDate ? `(ngày ${vn(pickDate)})` : "(có thể chọn sau)"}</label>
           <div class="sess-grid" id="sessGrid">
-            ${CA.map((c, i) => {
+            ${sessions().map((c, i) => {
               const busy = Boolean(curMask & (1 << i));
-              return `<button type="button" class="sess" data-sess="${i}" ${busy?"disabled":""} aria-pressed="${pickSession===i}"><b>${c[0]}</b><small>${busy?"Đã bận":c[1]}</small></button>`;
+              return `<button type="button" class="sess" style="${fixedTime()?'grid-column:1/-1':''}" data-sess="${i}" ${busy?"disabled":""} aria-pressed="${pickSession===i}"><b>${c[0]}</b><small>${busy?"Đã bận":c[1]}</small></button>`;
             }).join("")}
           </div>
         </div>
@@ -2071,7 +2089,7 @@ function renderBooking(){
     pickDate = b.dataset.day;
     const mk = getDayState(pickDate).mask;
     if(pickSession < 0 || (mk & (1 << pickSession))){
-      const firstOpen = CA.findIndex((_, i) => !(mk & (1 << i)));
+      const firstOpen = sessions().findIndex((_, i) => !(mk & (1 << i)));
       pickSession = firstOpen;
     }
     renderBooking();
@@ -2088,6 +2106,8 @@ function renderBooking(){
   $("pkgSelect").addEventListener("change", e => {
     pickPkgIdx = Number(e.target.value);
     rememberPackage();
+    renderBooking();
+    $("pkgSelect").focus({preventScroll:true});
     $("msgPreview").innerHTML = `<b>Tin nhắn sẽ sao chép sẵn</b>${esc(buildBookingMessage())}`;
     renderPrices();
   });
