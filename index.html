@@ -492,8 +492,20 @@ textarea.inp{resize:vertical;min-height:84px}
 
 /* Reviews */
 .rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:18px;margin-bottom:24px}
+.rv-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.rv-summary{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;
+  background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));
+  font:700 13.5px "SVN-Gilroy",sans-serif;color:var(--ink)
+}
+.rv-summary b{color:#ffb648;font-size:15px}
+.rv-summary span{color:var(--mute);font-weight:500;font-family:"NANG Mont",sans-serif}
 .rv-card{padding:20px;gap:12px}
+.rv-card.fresh{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 26%,transparent),0 16px 36px color-mix(in srgb,var(--acc) 16%,transparent)}
 .rv-head{display:flex;gap:12px;align-items:center}
+.rv-meta{min-width:0;flex:1}
+.rv-name-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rv-date{font-size:11.5px;color:var(--mute);white-space:nowrap}
 .av{
   width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));
   color:var(--accink);display:grid;place-items:center;font:800 18px "SVN-Gilroy",sans-serif;overflow:hidden;flex:0 0 46px
@@ -514,6 +526,18 @@ textarea.inp{resize:vertical;min-height:84px}
 }
 .star-pick button.on{color:#ffb648;border-color:color-mix(in srgb,#ffb648 55%,var(--line));background:color-mix(in srgb,#ffb648 12%,var(--bg))}
 .star-pick button:hover{transform:translateY(-2px)}
+.rv-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.rv-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.rv-ig-alt{background:none;border:0;padding:4px 0;font:600 13px "NANG Mont",sans-serif;color:var(--mute);cursor:pointer;transition:color .2s ease}
+.rv-ig-alt:hover{color:var(--acc)}
+.rv-notice{
+  margin-top:14px;padding:11px 14px;border-radius:12px;font:600 13.5px/1.45 "NANG Mont",sans-serif;
+  background:color-mix(in srgb,var(--ok) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line));color:var(--ok)
+}
+.rv-notice.warn{
+  background:color-mix(in srgb,var(--warn) 12%,var(--bg));border-color:color-mix(in srgb,var(--warn) 44%,var(--line));color:var(--warn)
+}
+.rv-notice:empty{display:none}
 
 /* FAQ Accordion */
 .faq-list{display:flex;flex-direction:column;gap:12px;max-width:820px}
@@ -1057,6 +1081,8 @@ button.ig-sub{background:none;border:0;padding:4px 0;cursor:pointer;width:100%}
 const SHEET_ID = "1w2noB-ulD725o4vbCvbI5bbJJdOPcZb2hSXF0umvwnE";
 const FOLDER = "Anh/";
 const PORTFOLIO_URL = "https://krabbe99.github.io/portfolio/";
+/* Dán link Web App Google Apps Script (/exec) để bật gửi đánh giá trực tiếp (tự hiện sạch + lọc spam vào Chờ duyệt) */
+const FEEDBACK_API_URL = "";
 /* Lịch làm việc cố định (áp dụng đến hết tháng 3/2027 — đổi enabled:false hoặc sửa until khi cần) */
 const AUTO_WORK_SCHEDULE = {
   enabled: true,
@@ -1392,9 +1418,23 @@ function loadSheets(){
       }
     }
     if(a[4]){
-      D.reviews = a[4].map(r => ({
-        w:r[0], s:Math.min(5, Math.max(1, parseInt(r[1],10)||5)), t:r[2]||"", a:(r[3]||"").trim(), ig:igClean(r[4])
-      }));
+      const hiddenRe = /^(cho\s*duyet|pending|an|hidden|spam|reject|huy|xoa)$/i;
+      D.reviews = a[4]
+        .filter(r => {
+          const w = String(r[0] || "").trim(), t = String(r[2] || "").trim();
+          if(!w || !t) return false;
+          const st = String(r[5] || "").trim().toLowerCase().replace(/đ/g,"d").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+          return !st || !hiddenRe.test(st);
+        })
+        .map(r => ({
+          w: String(r[0] || "").trim(),
+          s: Math.min(5, Math.max(1, parseInt(r[1], 10) || 5)),
+          t: String(r[2] || "").trim(),
+          a: String(r[3] || "").trim(),
+          ig: igClean(r[4]),
+          d: String(r[6] || "").trim()
+        }))
+        .reverse();
     }
     if(a[5] && a[5].length){
       D.gal = a[5].map(r => ({g:(r[0]||"").trim(), m:(r[1]||"").trim(), f:(r[2]||"").trim(), c:r[3]||""})).filter(x => x.f);
@@ -2028,19 +2068,45 @@ function renderAbout(){
 }
 
 /* 7. Render Reviews */
+let rvNoticeText = "", rvNoticeWarn = false, rvMountAt = Date.now();
+function getReviewRateCount(){
+  try{
+    const arr = JSON.parse(localStorage.getItem("of_rv_ts") || "[]").filter(t => Date.now() - t < 86400000);
+    localStorage.setItem("of_rv_ts", JSON.stringify(arr));
+    return arr.length;
+  }catch(_){ return 0; }
+}
+function recordReviewRate(){
+  try{
+    const arr = JSON.parse(localStorage.getItem("of_rv_ts") || "[]").filter(t => Date.now() - t < 86400000);
+    arr.push(Date.now());
+    localStorage.setItem("of_rv_ts", JSON.stringify(arr));
+  }catch(_){}
+}
+
 function renderReviews(){
+  rvMountAt = Date.now();
+  const hasApi = Boolean(String(FEEDBACK_API_URL || "").trim());
+  const avg = D.reviews.length ? (D.reviews.reduce((sum, r) => sum + r.s, 0) / D.reviews.length).toFixed(1) : "";
+
   $("dgWrap").innerHTML = `
     <p class="ey">Đánh giá</p>
-    <h2>${D.reviews.length ? "Khách đã chụp nói gì" : "Chia sẻ cảm nhận của bạn"}</h2>
+    <div class="rv-top">
+      <h2>${D.reviews.length ? "Khách đã chụp nói gì" : "Chia sẻ cảm nhận của bạn"}</h2>
+      ${D.reviews.length ? `<span class="rv-summary"><b>★ ${avg}</b> · <span>${D.reviews.length} đánh giá</span></span>` : ""}
+    </div>
     <p class="sub">${D.reviews.length ? "Những phản hồi thực tế từ các bạn đã đồng hành cùng ONFRAME." : "Bạn đã từng chụp cùng mình? Gửi vài dòng cảm nhận để mình ngày càng hoàn thiện hơn nhé."}</p>
     ${D.reviews.length ? `
       <div class="rv-grid">
         ${D.reviews.map(r => `
-          <article class="card rv-card rv">
+          <article class="card rv-card${r.fresh ? " fresh in" : " rv"}">
             <div class="rv-head">
               <div class="av">${r.a ? `<img src="${imgUrl(r.a)}" alt="${esc(r.w)}" loading="lazy">` : esc((r.w||"?").trim().charAt(0).toUpperCase())}</div>
-              <div>
-                <strong>${esc(r.w)}</strong>
+              <div class="rv-meta">
+                <div class="rv-name-row">
+                  <strong>${esc(r.w)}</strong>
+                  ${r.d ? `<span class="rv-date">${esc(r.d)}</span>` : ""}
+                </div>
                 ${r.ig ? `<a class="rv-ig" href="https://instagram.com/${encodeURIComponent(r.ig)}" target="_blank" rel="noopener nofollow">@${esc(r.ig)}</a>` : ""}
                 <div class="stars" aria-label="${r.s} trên 5 sao">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</div>
               </div>
@@ -2053,14 +2119,15 @@ function renderReviews(){
 
     <div class="card rv-form-card rv">
       <h3 style="font-size:20px;margin-bottom:14px">Để lại đánh giá cho ${esc(D.name)}</h3>
+      <input id="rvHp" class="rv-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="rv-row2">
         <div class="fld">
           <label for="rvName">Tên của bạn</label>
-          <input id="rvName" class="inp" type="text" placeholder="vd: Minh Anh">
+          <input id="rvName" class="inp" type="text" maxlength="60" placeholder="vd: Minh Anh">
         </div>
         <div class="fld">
           <label for="rvIg">Instagram của bạn (không bắt buộc)</label>
-          <input id="rvIg" class="inp" type="text" placeholder="vd: ten.cua.ban">
+          <input id="rvIg" class="inp" type="text" maxlength="40" placeholder="vd: ten.cua.ban">
         </div>
       </div>
       <div class="fld">
@@ -2071,9 +2138,13 @@ function renderReviews(){
       </div>
       <div class="fld">
         <label for="rvText">Cảm nhận của bạn</label>
-        <textarea id="rvText" class="inp" rows="3" placeholder="Chia sẻ một chút về buổi chụp, màu ảnh hoặc trải nghiệm của bạn..."></textarea>
+        <textarea id="rvText" class="inp" rows="3" maxlength="600" placeholder="Chia sẻ một chút về buổi chụp, màu ảnh hoặc trải nghiệm của bạn..."></textarea>
       </div>
-      <button class="btn p sm" type="button" id="rvSendBtn">Gửi đánh giá qua Instagram ↗</button>
+      <div class="rv-acts">
+        <button class="btn p sm" type="button" id="rvSendBtn">${hasApi ? "Gửi đánh giá ngay" : "Gửi đánh giá qua Instagram ↗"}</button>
+        ${hasApi ? `<button class="rv-ig-alt" type="button" id="rvIgBtn">Hoặc gửi kèm ảnh đại diện qua Instagram ↗</button>` : ""}
+      </div>
+      <div class="rv-notice${rvNoticeWarn ? " warn" : ""}" id="rvNotice" role="status" aria-live="polite">${esc(rvNoticeText)}</div>
     </div>
   `;
 
@@ -2088,16 +2159,78 @@ function renderReviews(){
     });
   });
 
-  $("rvSendBtn").addEventListener("click", () => {
+  const buildReviewIgMsg = (name, ig, text) =>
+    `Đánh giá cho ${D.name}\nTên: ${name}${ig ? "\nInstagram: @" + ig : ""}\nSố sao: ${reviewStars}/5\n${text}\n(Mình có thể gửi kèm ảnh đại diện ở tin nhắn tiếp theo)`;
+
+  const igAlt = $("rvIgBtn");
+  if(igAlt){
+    igAlt.addEventListener("click", () => {
+      const name = $("rvName").value.trim(), ig = igClean($("rvIg").value), text = $("rvText").value.trim();
+      if(!name || !text){ showToast("Vui lòng điền tên và cảm nhận của bạn nhé!"); return; }
+      openInstagramWithMsg(buildReviewIgMsg(name, ig, text), "Gửi đánh giá qua Instagram");
+    });
+  }
+
+  $("rvSendBtn").addEventListener("click", async () => {
     const name = $("rvName").value.trim();
     const ig = igClean($("rvIg").value);
     const text = $("rvText").value.trim();
+    const hp = $("rvHp").value.trim();
     if(!name || !text){
       showToast("Vui lòng điền tên và cảm nhận của bạn nhé!");
       return;
     }
-    const msg = `Đánh giá cho ${D.name}\nTên: ${name}${ig ? "\nInstagram: @" + ig : ""}\nSố sao: ${reviewStars}/5\n${text}\n(Mình có thể gửi kèm ảnh đại diện ở tin nhắn tiếp theo)`;
-    openInstagramWithMsg(msg, "Gửi đánh giá qua Instagram");
+
+    if(!hasApi){
+      openInstagramWithMsg(buildReviewIgMsg(name, ig, text), "Gửi đánh giá qua Instagram");
+      return;
+    }
+
+    if(getReviewRateCount() >= 2){
+      rvNoticeText = "Bạn đã gửi đánh giá hôm nay rồi. Cảm ơn bạn rất nhiều nhé!";
+      rvNoticeWarn = true;
+      $("rvNotice").className = "rv-notice warn";
+      $("rvNotice").textContent = rvNoticeText;
+      return;
+    }
+
+    const btn = $("rvSendBtn");
+    btn.disabled = true;
+    btn.textContent = "Đang gửi...";
+    try{
+      const resp = await fetch(FEEDBACK_API_URL, {
+        method: "POST",
+        headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify({
+          name, ig, stars: reviewStars, text, hp,
+          elapsedMs: Date.now() - rvMountAt
+        })
+      });
+      const res = await resp.json();
+      if(!res || !res.ok) throw new Error((res && res.error) || "Gửi không thành công");
+      recordReviewRate();
+      if(res.status === "published"){
+        D.reviews.unshift({w: name, s: reviewStars, t: text, a: "", ig, d: res.date || vn(iso(new Date())), fresh: true});
+        rvNoticeText = res.message || "Cảm ơn bạn! Đánh giá của bạn đã được đăng lên trang ✨";
+        rvNoticeWarn = false;
+        reviewStars = 5;
+        renderReviews();
+        showToast("Đã đăng đánh giá của bạn lên trang ✨");
+      }else{
+        rvNoticeText = res.message || "Cảm ơn bạn đã chia sẻ! Đánh giá của bạn đã được ghi nhận và đang chờ ONFRAME duyệt hiển thị.";
+        rvNoticeWarn = true;
+        reviewStars = 5;
+        renderReviews();
+        showToast("Đánh giá đã được ghi nhận, chờ duyệt nhé!");
+      }
+    }catch(_){
+      btn.disabled = false;
+      btn.textContent = "Gửi đánh giá ngay";
+      rvNoticeText = "Chưa gửi trực tiếp được lúc này — bạn thử lại hoặc bấm gửi qua Instagram nhé.";
+      rvNoticeWarn = true;
+      $("rvNotice").className = "rv-notice warn";
+      $("rvNotice").textContent = rvNoticeText;
+    }
   });
 
   watchReveal($("dgWrap"));
